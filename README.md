@@ -41,7 +41,7 @@ template1/
 ├── node_modules/             ← Bootstrap 5.3.8 + Popper
 ├── tools/
 │   └── server.js             ← Server statis lokal (dev)
-├── landing.html              ← Landing page perusahaan
+├── index.html                ← index page perusahaan
 ├── docs.html                 ← Dokumentasi UI (halaman ini)
 ├── dashboard.html            ← Dashboard operasional
 ├── login.html                ← Halaman masuk
