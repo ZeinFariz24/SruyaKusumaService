@@ -1,0 +1,999 @@
+// ============================================================
+//  CUSTOM UI — Bootstrap 5.3.8 with Red Accent
+//  PT. Surya Kusuma Services — Layanan Keamanan
+//  File  : scss/custom.scss
+//  Build : sass scss/custom.scss css/custom.css
+// ============================================================
+
+// ------------------------------------------------------------
+// 1. VARIABLE OVERRIDES (Bootstrap design tokens)
+// ------------------------------------------------------------
+
+// Brand palette — red accent
+$red-50:   #fef2f2;
+$red-100:  #fee2e2;
+$red-200:  #fecaca;
+$red-300:  #fca5a5;
+$red-400:  #f87171;
+$red-500:  #ef4444;
+$red-600:  #dc2626;
+$red-700:  #b91c1c;
+$red-800:  #991b1b;
+$red-900:  #7f1d1d;
+$red-950:  #450a0a;
+
+$primary:       $red-600;
+$primary-rgb:   220, 38, 38;
+$primary-bg-subtle:      $red-100;
+$primary-border-subtle:  $red-200;
+$primary-text-emphasis:  $red-900;
+$primary-bg-subtle-dark: #2b1113;
+$primary-border-subtle-dark: #57191c;
+$primary-text-emphasis-dark: $red-200;
+
+$danger:  $red-500;
+$warning: #f59e0b;
+$info:    #0ea5e9;
+$success: #22c55e;
+
+// Typography
+$font-family-base:     "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-display:  "Plus Jakarta Sans", $font-family-base;
+$headings-font-family: $font-family-display;
+$headings-font-weight: 700;
+$font-size-root:       16px;
+$small-font-size:      .85em;
+
+// Spacing scale
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: $spacer * .25,
+  2: $spacer * .5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+  6: $spacer * 4.5,
+  7: $spacer * 6
+);
+
+// Radius
+$border-radius:       .625rem;
+$border-radius-sm:    .4375rem;
+$border-radius-lg:    .875rem;
+$border-radius-xl:    1.25rem;
+$border-radius-2xl:   1.75rem;
+$border-radius-pill:  50rem;
+
+// Elevation / shadows
+$enable-shadows: true;
+$box-shadow:                  0 .25rem 1rem rgba(69, 10, 10, .10);
+$box-shadow-sm:               0 .125rem .375rem rgba(69, 10, 10, .06);
+$box-shadow-lg:               0 .75rem 2.5rem rgba(69, 10, 10, .14);
+$box-shadow-inset:            inset 0 2px 4px rgba(69, 10, 10, .06);
+
+// Motion
+$transition-base:             all .25s ease-in-out;
+$transition-fade:             opacity .2s linear;
+$transition-collapse:         height .3s ease;
+
+// Grid / containers
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+);
+$grid-gutter-width: 1.5rem;
+
+// Navbar
+$navbar-padding-y:            .75rem;
+$navbar-light-color:          rgba(33, 17, 17, .72);
+$navbar-light-hover-color:    $red-600;
+$navbar-light-active-color:   $red-600;
+$navbar-dark-color:           rgba(255, 255, 255, .72);
+$navbar-dark-hover-color:     #fff;
+$navbar-dark-active-color:    #fff;
+
+// Buttons
+$btn-font-weight:            600;
+$btn-border-radius:          $border-radius;
+$btn-border-radius-sm:       $border-radius-sm;
+$btn-border-radius-lg:       $border-radius-lg;
+$btn-padding-y:              .55rem;
+$btn-padding-x:              1.25rem;
+$btn-padding-y-lg:           .8rem;
+$btn-padding-x-lg:           1.6rem;
+
+// Cards
+$card-border-width:          0;
+$card-border-radius:         $border-radius-lg;
+$card-spacer-y:              1.25rem;
+$card-spacer-x:              1.25rem;
+$card-cap-bg:                rgba(69, 10, 10, .02);
+
+// Forms
+$input-border-radius:        $border-radius;
+$input-border-radius-sm:     $border-radius-sm;
+$input-border-radius-lg:     $border-radius-lg;
+$input-padding-y:            .6rem;
+$input-padding-x:            1rem;
+$input-bg:                   #fff;
+$input-border-color:         #e5d7d7;
+$input-focus-border-color:   tint-color($primary, 40%);
+$input-focus-box-shadow:     0 0 0 .25rem rgba(220, 38, 38, .12);
+$form-check-input-focus-box-shadow: 0 0 0 .25rem rgba(220, 38, 38, .12);
+$form-switch-focus-color:    tint-color($primary, 40%);
+
+// Dropdowns
+$dropdown-border-radius:     $border-radius;
+$dropdown-box-shadow:        $box-shadow-lg;
+
+// Progress
+$progress-height:            .625rem;
+$progress-border-radius:     $border-radius-pill;
+
+// Modal / Offcanvas
+$modal-border-radius:        $border-radius-xl;
+$offcanvas-border-radius:    $border-radius-lg;
+
+// List group
+$list-group-border-radius:   $border-radius;
+
+// Table
+$table-striped-bg-factor:    .035;
+$table-hover-bg-factor:      .06;
+
+// Nav pills / tabs
+$nav-pills-border-radius:    $border-radius-pill;
+$nav-pills-link-active-bg:   $primary;
+
+// Badge
+$badge-font-weight:          600;
+
+// ------------------------------------------------------------
+// 2. BOOTSTRAP SOURCE
+// ------------------------------------------------------------
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+// ------------------------------------------------------------
+// 3. DESIGN TOKENS (CSS custom properties)
+// ------------------------------------------------------------
+
+:root,
+[data-bs-theme="light"] {
+  // Brand
+  --cui-primary:            #{$primary};
+  --cui-primary-rgb:        #{$primary-rgb};
+  --cui-primary-soft:       #fdecec;
+  --cui-primary-strong:     #b91c1c;
+  --cui-primary-gradient:   linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+  --cui-primary-glow:       rgba(220, 38, 38, .18);
+
+  // Surfaces
+  --cui-body-bg:            #fdf9f8;
+  --cui-surface:            #ffffff;
+  --cui-surface-2:          #fff5f4;
+  --cui-surface-3:          #f8ecec;
+  --cui-border:             #f0dddd;
+  --cui-border-strong:      #e5c8c8;
+
+  // Text
+  --cui-text:               #251a1a;
+  --cui-text-muted:         #7a5f5f;
+  --cui-text-inverse:       #ffffff;
+
+  // Elevation
+  --cui-shadow-sm:          0 .125rem .375rem rgba(69, 10, 10, .06);
+  --cui-shadow:             0 .25rem 1rem rgba(69, 10, 10, .10);
+  --cui-shadow-lg:          0 .75rem 2.5rem rgba(69, 10, 10, .14);
+  --cui-shadow-inset:       inset 0 2px 4px rgba(69, 10, 10, .06);
+
+  // Radius
+  --cui-radius-sm:          #{$border-radius-sm};
+  --cui-radius:             #{$border-radius};
+  --cui-radius-lg:          #{$border-radius-lg};
+  --cui-radius-xl:          #{$border-radius-xl};
+  --cui-radius-2xl:         #{$border-radius-2xl};
+  --cui-radius-pill:        50rem;
+
+  // Motion
+  --cui-ease:               cubic-bezier(.4, 0, .2, 1);
+  --cui-dur-fast:           150ms;
+  --cui-dur:                250ms;
+  --cui-dur-slow:           450ms;
+
+  // Layout
+  --cui-sidebar-w:          268px;
+  --cui-topbar-h:           66px;
+}
+
+[data-bs-theme="dark"] {
+  --cui-primary:            #f87171;
+  --cui-primary-rgb:        248, 113, 113;
+  --cui-primary-soft:       rgba(248, 113, 113, .14);
+  --cui-primary-strong:     #ef4444;
+  --cui-primary-gradient:   linear-gradient(135deg, #ef4444 0%, #7f1d1d 100%);
+  --cui-primary-glow:       rgba(248, 113, 113, .22);
+
+  --cui-body-bg:            #170e0e;
+  --cui-surface:            #211414;
+  --cui-surface-2:          #291818;
+  --cui-surface-3:          #331b1b;
+  --cui-border:             #3d2323;
+  --cui-border-strong:      #512e2e;
+
+  --cui-text:               #f3e7e7;
+  --cui-text-muted:         #b08f8f;
+  --cui-text-inverse:       #ffffff;
+
+  --cui-shadow-sm:          0 .125rem .375rem rgba(0, 0, 0, .35);
+  --cui-shadow:             0 .25rem 1rem rgba(0, 0, 0, .40);
+  --cui-shadow-lg:          0 .75rem 2.5rem rgba(0, 0, 0, .50);
+  --cui-shadow-inset:       inset 0 2px 4px rgba(0, 0, 0, .35);
+}
+
+// Bootstrap surface sync (biar dark mode konsisten)
+[data-bs-theme="dark"] {
+  --bs-body-bg:             var(--cui-body-bg);
+  --bs-body-color:          var(--cui-text);
+  --bs-secondary-color:     var(--cui-text-muted);
+  --bs-border-color:        var(--cui-border);
+  --bs-card-bg:             var(--cui-surface);
+  --bs-tertiary-bg:         var(--cui-surface-3);
+}
+
+// ------------------------------------------------------------
+// 4. BASE
+// ------------------------------------------------------------
+
+// overflow-x hidden pada html & body mencegah scroll horizontal (scroll-X)
+// yang muncul karena elemen AOS belum ter-trigger (translateX offset keluar viewport).
+html {
+  overflow-x: hidden;
+}
+body {
+  font-family: $font-family-base;
+  background-color: var(--cui-body-bg);
+  color: var(--cui-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: $font-family-display;
+  letter-spacing: -.01em;
+}
+
+::selection {
+  background: var(--cui-primary);
+  color: #fff;
+}
+
+// Scrollbar
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--cui-surface-3); }
+::-webkit-scrollbar-thumb {
+  background: var(--cui-border-strong);
+  border-radius: var(--cui-radius-pill);
+  &:hover { background: var(--cui-primary); }
+}
+
+// ------------------------------------------------------------
+// 5. LAYOUT COMPONENTS
+// ------------------------------------------------------------
+
+// Section
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  position: relative;
+}
+.section-sm { padding-block: clamp(2rem, 4vw, 3.25rem); }
+
+// Divider
+.divider {
+  display: flex; align-items: center; gap: .75rem;
+  color: var(--cui-text-muted);
+  &::before, &::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cui-border-strong));
+  }
+  &::after { background: linear-gradient(90deg, var(--cui-border-strong), transparent); }
+}
+.divider-dot {
+  width: .5rem; height: .5rem; border-radius: 50%;
+  background: var(--cui-primary); box-shadow: 0 0 0 .25rem var(--cui-primary-glow);
+}
+
+// Spacer
+.spacer-4 { height: 1.5rem; }
+
+// Shadow & Border utilities
+.shadow-soft     { box-shadow: var(--cui-shadow) !important; }
+.shadow-soft-sm  { box-shadow: var(--cui-shadow-sm) !important; }
+.shadow-soft-lg  { box-shadow: var(--cui-shadow-lg) !important; }
+.shadow-inset    { box-shadow: var(--cui-shadow-inset) !important; }
+.border-soft     { border: 1px solid var(--cui-border) !important; }
+.border-soft-strong { border: 1px solid var(--cui-border-strong) !important; }
+
+// ------------------------------------------------------------
+// 6. NAVBAR
+// ------------------------------------------------------------
+
+.navbar {
+  padding-block: .85rem;
+  transition: var(--cui-dur) var(--cui-ease);
+}
+.navbar-glass {
+  position: sticky; top: 0; z-index: 1030;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--cui-surface) 78%, transparent);
+  border-bottom: 1px solid var(--cui-border);
+}
+.navbar-brand {
+  font-family: $font-family-display;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  .brand-mark {
+    width: 38px; height: 38px; display: grid; place-items: center;
+    border-radius: var(--cui-radius);
+    background: var(--cui-primary-gradient);
+    color: #fff; font-size: 1rem;
+    box-shadow: 0 .4rem .9rem var(--cui-primary-glow);
+  }
+}
+.navbar .nav-link {
+  font-weight: 600; font-size: .925rem;
+  position: relative;
+  &::after {
+    content: ""; position: absolute; left: .5rem; right: .5rem; bottom: .15rem;
+    height: 2px; border-radius: 2px;
+    background: var(--cui-primary);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform var(--cui-dur) var(--cui-ease);
+  }
+  &:hover::after, &.active::after { transform: scaleX(1); }
+}
+
+// ------------------------------------------------------------
+// 7. SIDEBAR (docs & dashboard)
+// ------------------------------------------------------------
+
+.sidebar {
+  position: fixed; inset-block: 0; left: 0; z-index: 1040;
+  width: var(--cui-sidebar-w);
+  background: var(--cui-surface);
+  border-right: 1px solid var(--cui-border);
+  display: flex; flex-direction: column;
+  transition: transform var(--cui-dur-slow) var(--cui-ease);
+  overflow: hidden;
+  .sidebar-head {
+    height: var(--cui-topbar-h);
+    display: flex; align-items: center; gap: .6rem;
+    padding-inline: 1.1rem;
+    border-bottom: 1px solid var(--cui-border);
+  }
+  .sidebar-body { flex: 1; overflow-y: auto; padding: 1rem .9rem; }
+  .sidebar-foot { border-top: 1px solid var(--cui-border); padding: .85rem 1.1rem; }
+}
+.sidebar-links { list-style: none; margin: 0; padding: 0; }
+.sidebar-group-title {
+  font-size: .68rem; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--cui-text-muted); font-weight: 700;
+  padding: 1rem .65rem .4rem;
+}
+.sidebar-link {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .55rem .7rem; margin-block: 2px;
+  border-radius: var(--cui-radius);
+  color: var(--cui-text-muted); text-decoration: none;
+  font-weight: 500; font-size: .9rem;
+  transition: var(--cui-dur) var(--cui-ease);
+  i { width: 1.05rem; text-align: center; font-size: .9rem; }
+  &:hover { background: var(--cui-primary-soft); color: var(--cui-primary); }
+  &.active {
+    background: var(--cui-primary);
+    color: #fff;
+    box-shadow: 0 .35rem .9rem var(--cui-primary-glow);
+  }
+}
+.sidebar-backdrop {
+  position: fixed; inset: 0; z-index: 1039;
+  background: rgba(0, 0, 0, .5); backdrop-filter: blur(2px);
+  opacity: 0; visibility: hidden; transition: var(--cui-dur);
+  &.show { opacity: 1; visibility: visible; }
+}
+
+// Layout shell
+.app-layout { min-height: 100vh; }
+.app-main {
+  margin-left: var(--cui-sidebar-w);
+  transition: margin var(--cui-dur-slow) var(--cui-ease);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 1030;
+  height: var(--cui-topbar-h);
+  display: flex; align-items: center; gap: 1rem;
+  padding-inline: 1.25rem;
+  background: color-mix(in srgb, var(--cui-surface) 80%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cui-border);
+}
+.app-content { flex: 1; padding: 1.5rem; }
+
+// Toggle button
+.sidebar-toggle {
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border: 1px solid var(--cui-border); border-radius: var(--cui-radius);
+  background: var(--cui-surface); color: var(--cui-text);
+  transition: var(--cui-dur) var(--cui-ease);
+  &:hover { background: var(--cui-primary); color: #fff; border-color: var(--cui-primary); }
+}
+
+// Collapsed state (desktop)
+@media (min-width: 992px) {
+  .app-layout.sidebar-collapsed {
+    .sidebar { transform: translateX(-100%); }
+    .app-main { margin-left: 0; }
+  }
+}
+// Mobile: hidden by default, slides in
+@media (max-width: 991.98px) {
+  .sidebar { transform: translateX(-100%); }
+  .app-layout.sidebar-open .sidebar { transform: translateX(0); }
+  .app-main { margin-left: 0 !important; }
+}
+
+// ------------------------------------------------------------
+// 8. BUTTONS
+// ------------------------------------------------------------
+
+.btn { letter-spacing: .01em; transition: all var(--cui-dur) var(--cui-ease); }
+.btn-primary {
+  background: var(--cui-primary-gradient);
+  border: none;
+  box-shadow: 0 .45rem 1.1rem var(--cui-primary-glow);
+  &:hover, &:focus { transform: translateY(-2px); box-shadow: 0 .7rem 1.6rem var(--cui-primary-glow); }
+  &:active { transform: translateY(0); }
+}
+.btn-soft {
+  background: var(--cui-primary-soft);
+  color: var(--cui-primary);
+  &:hover { background: var(--cui-primary); color: #fff; }
+}
+.btn-outline-primary { --bs-btn-border-color: var(--cui-primary); --bs-btn-color: var(--cui-primary); }
+.btn-icon {
+  width: 42px; height: 42px; padding: 0; display: inline-grid; place-items: center;
+  border-radius: var(--cui-radius);
+}
+.btn-pill { border-radius: var(--cui-radius-pill); }
+
+// ------------------------------------------------------------
+// 9. CARDS
+// ------------------------------------------------------------
+
+.card {
+  background: var(--cui-surface);
+  border: 1px solid var(--cui-border);
+  box-shadow: var(--cui-shadow-sm);
+  transition: transform var(--cui-dur) var(--cui-ease), box-shadow var(--cui-dur) var(--cui-ease);
+}
+.card-hover {
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--cui-shadow-lg);
+    border-color: color-mix(in srgb, var(--cui-primary) 45%, var(--cui-border));
+  }
+}
+.card-glow {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--cui-surface), var(--cui-surface)) padding-box,
+    var(--cui-primary-gradient) border-box;
+}
+.card-icon {
+  width: 52px; height: 52px; border-radius: var(--cui-radius);
+  display: grid; place-items: center; font-size: 1.25rem;
+}
+
+// Stats card
+.stat-card { position: relative; overflow: hidden; }
+.stat-card .stat-icon {
+  position: absolute; right: -0.75rem; top: -0.75rem;
+  font-size: 4.5rem; opacity: .08; transform: rotate(-12deg);
+}
+.stat-card .stat-value { font-family: $font-family-display; font-weight: 800; font-size: 1.9rem; }
+
+// ------------------------------------------------------------
+// 10. BADGES / AVATARS / ALERTS / PROGRESS
+// ------------------------------------------------------------
+
+.badge-soft {
+  background: var(--cui-primary-soft);
+  color: var(--cui-primary);
+  font-weight: 600;
+}
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  font-weight: 700; font-size: .85rem;
+  background: var(--cui-primary-soft); color: var(--cui-primary);
+  &.avatar-lg { width: 56px; height: 56px; font-size: 1.05rem; }
+  &.avatar-sm { width: 32px; height: 32px; font-size: .72rem; }
+  img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+}
+.avatar-stack { display: flex; .avatar { border: 2px solid var(--cui-surface); margin-left: -10px; &:first-child { margin-left: 0; } } }
+
+.alert-soft {
+  --bs-alert-bg: var(--cui-primary-soft);
+  --bs-alert-border-color: transparent;
+  --bs-alert-color: var(--cui-primary-strong);
+  border-radius: var(--cui-radius);
+}
+
+.progress { background: var(--cui-surface-3); }
+
+// ------------------------------------------------------------
+// 11. HERO & LANDING BLOCKS
+// ------------------------------------------------------------
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--cui-topbar-h));
+  display: grid; align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 45% at 82% 12%, var(--cui-primary-glow), transparent 60%),
+    radial-gradient(ellipse 40% 40% at 8% 88%, var(--cui-primary-glow), transparent 55%),
+    var(--cui-body-bg);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--cui-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cui-border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 75%);
+  opacity: .4;
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .4rem .9rem; border-radius: var(--cui-radius-pill);
+  background: var(--cui-primary-soft); color: var(--cui-primary);
+  font-weight: 700; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase;
+}
+.hero-title {
+  font-size: clamp(2.3rem, 5.5vw, 4rem);
+  font-weight: 800; line-height: 1.08;
+  .text-gradient {
+    background: var(--cui-primary-gradient);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+.hero-visual {
+  position: relative;
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--cui-radius-2xl);
+    border: 1px solid var(--cui-border);
+    box-shadow: var(--cui-shadow-lg);
+    background: var(--cui-surface);
+  }
+  .hero-card {
+    border-radius: var(--cui-radius-2xl);
+    background: linear-gradient(160deg, var(--cui-surface-2), var(--cui-surface));
+    border: 1px solid var(--cui-border);
+    box-shadow: var(--cui-shadow-lg);
+  }
+}
+
+// Hero visual — responsivitas layar sangat kecil
+// Container menyusut mengikuti gambar (fit-content) + batas lebar maksimum
+// agar gambar hero tetap proporsional dan terpusat di layar kecil.
+@media (max-width: 575.98px) {
+  .hero-visual {
+    width: fit-content;
+    margin-inline: auto;
+  }
+  .hero-visual img {
+    max-width: 340px;
+  }
+}
+@media (max-width: 359.98px) {
+  .hero-visual img {
+    max-width: 260px;
+  }
+}
+
+
+// Feature / benefit list
+.feature-item {
+  display: flex; gap: .9rem; align-items: flex-start;
+  .feature-ico {
+    flex-shrink: 0; width: 44px; height: 44px; border-radius: var(--cui-radius);
+    display: grid; place-items: center;
+    background: var(--cui-primary-soft); color: var(--cui-primary); font-size: 1.05rem;
+  }
+}
+
+// Service card
+.service-card { position: relative; overflow: hidden; }
+.service-card .service-num {
+  position: absolute; top: .75rem; right: 1rem;
+  font-family: $font-family-display; font-weight: 800; font-size: 2.6rem;
+  color: var(--cui-border); line-height: 1;
+}
+.service-card:hover .service-num { color: var(--cui-primary); }
+
+// Legalitas
+.legal-card {
+  border: 1px dashed var(--cui-border-strong);
+  border-radius: var(--cui-radius-lg);
+  transition: var(--cui-dur) var(--cui-ease);
+  &:hover { border-color: var(--cui-primary); background: var(--cui-primary-soft); }
+}
+
+// Kartu dokumen legal (section Legalitas) — thumbnail portrait + body
+.doc-card {
+  display: block;
+  height: 100%;
+  background: var(--cui-surface);
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-lg);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: var(--cui-shadow-sm);
+  transition: transform var(--cui-dur) var(--cui-ease),
+              box-shadow var(--cui-dur) var(--cui-ease),
+              border-color var(--cui-dur) var(--cui-ease);
+
+  .doc-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 0.7; // rasio dokumen portrait 1080x1548
+    overflow: hidden;
+    background: var(--cui-surface-3);
+    img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform var(--cui-dur-slow) var(--cui-ease);
+    }
+  }
+  .doc-body {
+    display: block;
+    padding: .8rem .9rem;
+    border-top: 1px solid var(--cui-border);
+    .doc-title { font-weight: 700; font-size: .88rem; line-height: 1.3; }
+    .doc-sub { display: block; font-size: .75rem; color: var(--cui-text-muted); margin-top: .15rem; }
+  }
+  // Hover & fokus keyboard (a11y): lift + border + zoom + overlay
+  &:hover, &:focus-visible {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--cui-primary) 45%, var(--cui-border));
+    box-shadow: var(--cui-shadow-lg);
+    .doc-thumb img { transform: scale(1.06); }
+    .doc-overlay { opacity: 1; }
+  }
+}
+
+// Testimonial
+.testimonial-card {
+  .quote-mark {
+    display: block;
+    font-size: 2.4rem; line-height: 1; // line-height:1 agar kutip tidak terpotong di kartu grid
+    color: var(--cui-primary); font-family: Georgia, serif;
+  }
+  .stars i { color: #f59e0b; }
+}
+
+// Gallery — grid memakai CSS columns (masonry CSS), responsif tanpa JS.
+// Jarak antar item memakai utility Bootstrap (mb-4 di markup HTML).
+.masonry-grid {
+  columns: 3;
+  column-gap: 1.25rem;
+  @media (max-width: 991.98px) { columns: 2; }
+  @media (max-width: 575.98px) { columns: 1; }
+}
+.masonry-item {
+  position: relative; overflow: hidden; border-radius: var(--cui-radius-lg); cursor: pointer;
+  break-inside: avoid;
+  a { display: block; }
+  img {
+    transition: transform var(--cui-dur-slow) var(--cui-ease);
+    width: 100%; height: auto; display: block; object-fit: cover;
+  }
+  &:hover img { transform: scale(1.08); }
+  &:hover .gallery-overlay { opacity: 1; }
+}
+
+// Overlay zoom bersama (dipakai gallery & kartu dokumen legal)
+.masonry-item .gallery-overlay,
+.doc-card .doc-overlay {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(69, 10, 10, .55);
+  opacity: 0;
+  transition: var(--cui-dur);
+  i { color: #fff; font-size: 1.6rem; }
+}
+
+// ------------------------------------------------------------
+// 12. TIMELINE / STEPPER
+// ------------------------------------------------------------
+
+.timeline {
+  position: relative; list-style: none; padding: 0; margin: 0;
+  &::before {
+    content: ""; position: absolute; left: 15px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--cui-border-strong); border-radius: 2px;
+  }
+  .timeline-item { position: relative; padding-left: 3.1rem; padding-bottom: 1.6rem; }
+  .timeline-dot {
+    position: absolute; left: 7px; top: 2px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--cui-surface); border: 3px solid var(--cui-primary);
+    box-shadow: 0 0 0 4px var(--cui-primary-glow);
+  }
+}
+
+.stepper {
+  display: flex; gap: .5rem; align-items: center;
+  .step {
+    flex: 1; display: flex; gap: .6rem; align-items: center;
+    color: var(--cui-text-muted); font-weight: 600; font-size: .85rem;
+    .step-dot {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: var(--cui-surface-3); color: var(--cui-text-muted);
+      border: 2px solid var(--cui-border-strong);
+      transition: var(--cui-dur);
+    }
+    &.active .step-dot { background: var(--cui-primary); color: #fff; border-color: var(--cui-primary); box-shadow: 0 0 0 5px var(--cui-primary-glow); }
+    &.done .step-dot { background: var(--cui-primary-soft); color: var(--cui-primary); border-color: var(--cui-primary); }
+  }
+  .step-line { flex: 0 0 1.25rem; height: 2px; background: var(--cui-border-strong); border-radius: 2px; }
+}
+
+// ------------------------------------------------------------
+// 13. FORMS
+// ------------------------------------------------------------
+
+.form-control, .form-select {
+  background-color: var(--cui-surface);
+  color: var(--cui-text);
+  border-color: var(--cui-border-strong);
+  &:focus { border-color: var(--cui-primary); box-shadow: 0 0 0 .25rem var(--cui-primary-glow); }
+}
+.form-label { font-weight: 600; font-size: .875rem; }
+.form-check-input:checked { background-color: var(--cui-primary); border-color: var(--cui-primary); }
+.input-group-text { background: var(--cui-surface-3); color: var(--cui-text-muted); border-color: var(--cui-border-strong); }
+
+// Password visibility
+.password-toggle {
+  cursor: pointer;
+  &:hover { color: var(--cui-primary); }
+}
+
+// Upload dropzone
+.dropzone {
+  border: 2px dashed var(--cui-border-strong);
+  border-radius: var(--cui-radius-lg);
+  padding: 2.25rem 1rem; text-align: center;
+  cursor: pointer; transition: var(--cui-dur);
+  background: var(--cui-surface-2);
+  &:hover, &.dragover { border-color: var(--cui-primary); background: var(--cui-primary-soft); }
+  i { font-size: 2.2rem; color: var(--cui-primary); }
+}
+
+// ------------------------------------------------------------
+// 14. DATA DISPLAY
+// ------------------------------------------------------------
+
+// Skeleton
+.skeleton {
+  position: relative; overflow: hidden;
+  background: var(--cui-surface-3); border-radius: var(--cui-radius);
+  &::after {
+    content: ""; position: absolute; inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cui-surface) 65%, transparent), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+// Kanban
+.kanban-col { min-height: 320px; border-radius: var(--cui-radius-lg); background: var(--cui-surface-2); border: 1px solid var(--cui-border); }
+.kanban-card { cursor: grab; &:active { cursor: grabbing; } }
+
+// Toast container
+.toast-container { z-index: 1080; }
+
+// Code block (docs)
+.code-block {
+  position: relative;
+  background: #1c1111;
+  border-radius: var(--cui-radius-lg);
+  pre { margin: 0; padding: 1.1rem 1.2rem; color: #f3d5d5; font-size: .85rem; overflow-x: auto; }
+  .copy-btn {
+    position: absolute; top: .6rem; right: .6rem;
+    padding: .3rem .65rem; font-size: .75rem;
+    background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.15);
+    border-radius: var(--cui-radius-sm);
+    transition: var(--cui-dur);
+    &:hover { background: var(--cui-primary); }
+  }
+}
+
+// Docs layout
+.docs-toc {
+  position: sticky; top: calc(var(--cui-topbar-h) + 1.5rem);
+  font-size: .85rem;
+  a { display: block; padding: .3rem .6rem; color: var(--cui-text-muted); text-decoration: none; border-left: 2px solid var(--cui-border); transition: var(--cui-dur); &:hover { color: var(--cui-primary); border-color: var(--cui-primary); } }
+}
+
+// ------------------------------------------------------------
+// 15. FOOTER
+// ------------------------------------------------------------
+
+.footer {
+  background: var(--cui-surface);
+  border-top: 1px solid var(--cui-border);
+  .footer-title { font-family: $font-family-display; font-weight: 700; font-size: .95rem; margin-bottom: 1rem; }
+}
+
+// ------------------------------------------------------------
+// 16. FLOATING GROUP
+// ------------------------------------------------------------
+
+.floating-group {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1050;
+  display: flex; flex-direction: column; gap: .6rem; align-items: flex-end;
+}
+.floating-btn {
+  width: 46px; height: 46px; border-radius: var(--cui-radius-pill);
+  display: grid; place-items: center;
+  background: var(--cui-surface); color: var(--cui-text);
+  border: 1px solid var(--cui-border-strong);
+  box-shadow: var(--cui-shadow-lg);
+  transition: var(--cui-dur) var(--cui-ease);
+  &:hover { background: var(--cui-primary); color: #fff; border-color: var(--cui-primary); transform: translateY(-3px); }
+}
+.back-to-top {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  &.show { opacity: 1; visibility: visible; pointer-events: auto; }
+}
+
+// Marquee (Kerja Sama — kartu mitra berjalan)
+.marquee-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+  &:hover { animation-play-state: paused; }
+}
+.marquee-group {
+  display: flex; gap: 1.25rem; padding-right: 1.25rem;
+}
+
+// Kartu mitra bergambar: foto + ikon + nama + kategori
+.marquee-card {
+  flex-shrink: 0;
+  width: 280px;
+  background: var(--cui-surface);
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--cui-shadow-sm);
+  transition: transform var(--cui-dur) var(--cui-ease),
+              box-shadow var(--cui-dur) var(--cui-ease),
+              border-color var(--cui-dur) var(--cui-ease);
+
+  .mc-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--cui-surface-3);
+    img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform var(--cui-dur-slow) var(--cui-ease);
+    }
+    // Gradien bawah agar ikon/nama mudah dibaca bila bertumpuk
+    &::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(20, 8, 8, .45));
+    }
+    .mc-icon {
+      position: absolute; top: .65rem; left: .65rem; z-index: 1;
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border-radius: var(--cui-radius);
+      background: var(--cui-primary-gradient);
+      color: #fff; font-size: 1rem;
+      box-shadow: 0 .3rem .8rem var(--cui-primary-glow);
+    }
+  }
+  .mc-body {
+    display: block;
+    padding: .8rem .95rem .9rem;
+    .mc-name { display: block; font-weight: 700; font-size: .95rem; letter-spacing: .02em; }
+    .mc-cat { display: block; font-size: .75rem; color: var(--cui-text-muted); margin-top: .1rem; }
+  }
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--cui-primary) 45%, var(--cui-border));
+    box-shadow: var(--cui-shadow-lg);
+    .mc-media img { transform: scale(1.06); }
+  }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+// A11y: hentikan animasi bagi pengguna dengan preferensi gerak berkurang
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+// ------------------------------------------------------------
+// 17. AUTH PAGES
+// ------------------------------------------------------------
+
+.auth-wrap {
+  min-height: 100vh; display: grid; place-items: center; position: relative;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(ellipse 50% 40% at 85% 10%, var(--cui-primary-glow), transparent 60%),
+    var(--cui-body-bg);
+}
+.auth-card {
+  width: 100%; max-width: 440px;
+  border-radius: var(--cui-radius-2xl);
+  background: var(--cui-surface);
+  border: 1px solid var(--cui-border);
+  box-shadow: var(--cui-shadow-lg);
+  padding: 2.25rem;
+}
+
+// ------------------------------------------------------------
+// 18. DASHBOARD
+// ------------------------------------------------------------
+
+.activity-feed {
+  list-style: none; margin: 0; padding: 0;
+  .activity-item { position: relative; padding: .75rem 0 .75rem 2.2rem; border-bottom: 1px dashed var(--cui-border); &:last-child { border-bottom: 0; } }
+  .activity-dot {
+    position: absolute; left: 0; top: 1rem;
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 3px solid var(--cui-surface);
+    box-shadow: 0 0 0 3px var(--cui-primary-glow);
+    &.bg-success { box-shadow: 0 0 0 3px rgba(34,197,94,.25); }
+    &.bg-warning { box-shadow: 0 0 0 3px rgba(245,158,11,.25); }
+    &.bg-info { box-shadow: 0 0 0 3px rgba(14,165,233,.25); }
+  }
+}
+
+// ------------------------------------------------------------
+// 19. MISC HELPERS
+// ------------------------------------------------------------
+
+.text-gradient {
+  background: var(--cui-primary-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.bg-soft { background: var(--cui-primary-soft) !important; color: var(--cui-primary) !important; }
+.rounded-2xl { border-radius: var(--cui-radius-2xl) !important; }
