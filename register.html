@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar — PT. Surya Kusuma Services</title>
+  <meta name="description" content="Halaman pendaftaran akun PT. Surya Kusuma Services.">
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/css/all.css">
+  <link rel="stylesheet" href="css/aos.css">
+  <link rel="stylesheet" href="css/custom.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-glass navbar-auto-hide">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="landing.html">
+        <span class="brand-mark"><i class="fa-solid fa-shield-halved"></i></span>
+        <span class="d-flex flex-column lh-sm">
+          <span class="fs-6">Surya Kusuma</span>
+          <small class="fw-semibold text-uppercase" style="font-size:.62rem;letter-spacing:.18em;color:var(--cui-primary)">Security Services</small>
+        </span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <a href="landing.html" class="btn btn-soft btn-pill d-none d-sm-inline-flex align-items-center gap-2"><i class="fa-solid fa-house"></i>Beranda</a>
+        <div class="dropdown">
+          <button class="btn btn-soft btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ganti tema" aria-label="Ganti tema">
+            <i class="fa-solid fa-sun theme-icon-active"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-soft-lg">
+            <li><h6 class="dropdown-header">Pilih Mode</h6></li>
+            <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light"><i class="fa-solid fa-sun"></i>Light</button></li>
+            <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark"><i class="fa-solid fa-moon"></i>Dark</button></li>
+            <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto"><i class="fa-solid fa-circle-half-stroke"></i>Auto</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="auth-wrap">
+    <div class="auth-card" style="max-width:520px" data-aos="zoom-in">
+      <div class="text-center mb-4">
+        <span class="brand-mark mx-auto mb-3" style="width:56px;height:56px;font-size:1.4rem"><i class="fa-solid fa-user-plus"></i></span>
+        <h1 class="h3 fw-bold mb-1">Buat Akun Baru</h1>
+        <p class="text-secondary small mb-0">Bergabunglah untuk mengelola layanan keamanan Anda.</p>
+      </div>
+
+      <div class="stepper mb-4">
+        <div class="step active"><span class="step-dot">1</span>Data Diri</div>
+        <span class="step-line"></span>
+        <div class="step"><span class="step-dot">2</span>Akun</div>
+        <span class="step-line"></span>
+        <div class="step"><span class="step-dot">3</span>Selesai</div>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label" for="regFirst">Nama Depan</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+              <input type="text" class="form-control" id="regFirst" placeholder="Nama" required>
+            </div>
+            <div class="invalid-feedback">Nama depan wajib diisi.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="regLast">Nama Belakang</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+              <input type="text" class="form-control" id="regLast" placeholder="Belakang">
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="regEmail">Email</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+              <input type="email" class="form-control" id="regEmail" placeholder="nama@perusahaan.com" required>
+            </div>
+            <div class="invalid-feedback">Email tidak valid.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="regPass">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+              <input type="password" class="form-control" id="regPass" placeholder="Min. 8 karakter" minlength="8" autocomplete="new-password" required>
+              <button class="btn btn-soft password-toggle" type="button" data-password-toggle="#regPass" aria-label="Lihat password"><i class="fa-solid fa-eye"></i></button>
+            </div>
+            <div class="invalid-feedback">Password minimal 8 karakter.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="regPass2">Konfirmasi Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+              <input type="password" class="form-control" id="regPass2" placeholder="Ulangi password" autocomplete="new-password" required>
+            </div>
+            <div class="invalid-feedback">Konfirmasi password wajib diisi.</div>
+            <div class="valid-feedback">Password cocok!</div>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="regTerms" required>
+              <label class="form-check-label small" for="regTerms">Saya menyetujui <a href="#" class="text-decoration-none fw-semibold" style="color:var(--cui-primary)">Syarat &amp; Ketentuan</a></label>
+              <div class="invalid-feedback">Anda harus menyetujui syarat &amp; ketentuan.</div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100 btn-pill">
+          <i class="fa-solid fa-user-plus me-2"></i>Daftar Sekarang
+        </button>
+      </form>
+
+      <p class="text-center small text-secondary mt-3 mb-0">
+        Sudah punya akun? <a href="login.html" class="fw-semibold text-decoration-none" style="color:var(--cui-primary)">Masuk di sini</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer py-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <a class="navbar-brand d-flex align-items-center gap-2 mb-3" href="landing.html">
+            <span class="brand-mark"><i class="fa-solid fa-shield-halved"></i></span>
+            <span class="d-flex flex-column lh-sm">
+              <span class="fs-6">Surya Kusuma</span>
+              <small class="fw-semibold text-uppercase" style="font-size:.62rem;letter-spacing:.18em;color:var(--cui-primary)">Security Services</small>
+            </span>
+          </a>
+          <p class="small text-secondary mb-0">Mitra keamanan profesional sejak 2009. Melindungi aset, karyawan, dan reputasi perusahaan Anda di seluruh Indonesia.</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="#" class="btn btn-icon btn-soft" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="btn btn-icon btn-soft" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="btn btn-icon btn-soft" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="btn btn-icon btn-soft" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <h6 class="footer-title">Hubungi Kami</h6>
+          <ul class="list-unstyled d-grid gap-3 mb-0">
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fa-solid fa-location-dot text-danger mt-1"></i>
+              <span class="small text-secondary">Jl. Gatot Subroto Kav. 88, Jakarta Selatan 12930</span>
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fa-solid fa-phone text-danger mt-1"></i>
+              <span class="small text-secondary">(021) 525-8899 · 0812-3456-7890</span>
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fa-solid fa-envelope text-danger mt-1"></i>
+              <span class="small text-secondary">halo@suryakusumaservices.id</span>
+            </li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <h6 class="footer-title">Berlangganan Info</h6>
+          <p class="small text-secondary">Dapatkan tips keamanan &amp; update layanan terbaru.</p>
+          <form id="newsForm" class="input-group">
+            <input type="email" class="form-control" id="newsEmail" name="newsletter_email" placeholder="Email Anda" aria-label="Email" required>
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+      <hr class="border-soft my-3">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-secondary">
+        <span>© 2026 PT. Surya Kusuma Services. Seluruh hak cipta dilindungi.</span>
+        <span>Dibangun dengan <i class="fa-solid fa-shield-halved text-danger"></i> Custom UI Bootstrap 5.3.8</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING GROUP -->
+  <div class="floating-group">
+    <div class="dropdown">
+      <button class="floating-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ganti tema" aria-label="Ganti tema">
+        <i class="fa-solid fa-sun theme-icon-active"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-soft-lg">
+        <li><h6 class="dropdown-header">Pilih Mode</h6></li>
+        <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light"><i class="fa-solid fa-sun"></i>Light</button></li>
+        <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark"><i class="fa-solid fa-moon"></i>Dark</button></li>
+        <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto"><i class="fa-solid fa-circle-half-stroke"></i>Auto</button></li>
+      </ul>
+    </div>
+    <button class="floating-btn back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script src="js/custom.min.js"></script>
+  <script>
+    const pass = document.getElementById("regPass");
+    const pass2 = document.getElementById("regPass2");
+    const stepEls = document.querySelectorAll(".stepper .step");
+
+    // Stepper dinamis — langkah aktif/done mengikuti kelengkapan isian
+    const markSteps = () => {
+      const dataDiri = Boolean(
+        document.getElementById("regFirst").value.trim() &&
+        document.getElementById("regEmail").value.trim()
+      );
+      const akun =
+        dataDiri &&
+        pass.value.length >= 8 &&
+        pass2.value.length > 0 &&
+        pass.value === pass2.value;
+
+      stepEls[0].classList.toggle("done", dataDiri);
+      stepEls[0].classList.toggle("active", !dataDiri);
+      stepEls[1].classList.toggle("done", akun);
+      stepEls[1].classList.toggle("active", dataDiri && !akun);
+      stepEls[2].classList.toggle("active", dataDiri && akun);
+    };
+    ["regFirst", "regLast", "regEmail"].forEach((id) =>
+      document.getElementById(id).addEventListener("input", markSteps)
+    );
+    pass.addEventListener("input", markSteps);
+
+    pass2.addEventListener("input", () => {
+      const match = pass.value === pass2.value && pass2.value.length > 0;
+      pass2.classList.toggle("is-invalid", !match);
+      pass2.classList.toggle("is-valid", match);
+      markSteps();
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.checkValidity()) { form.classList.add("was-validated"); return; }
+      if (pass.value !== pass2.value) { pass2.classList.add("is-invalid"); return; }
+      stepEls[2].classList.add("done");
+      stepEls[2].classList.remove("active");
+      cuiToast("Pendaftaran berhasil! Silakan masuk.", "success");
+      setTimeout(() => (window.location.href = "login.html"), 1400);
+    });
+  </script>
+  <script>
+    // Newsletter → toast
+    document.getElementById("newsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      cuiToast("Berhasil berlangganan info terbaru.", "success");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — PT. Surya Kusuma Services</title>
+  <meta name="description" content="Dashboard operasional PT. Surya Kusuma Services.">
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/css/all.css">
+  <link rel="stylesheet" href="css/aos.css">
+  <link rel="stylesheet" href="css/custom.min.css">
+</head>
+<body>
+
+  <div class="app-layout" id="dashLayout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" aria-label="Menu dashboard">
+      <div class="sidebar-head">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+          <span class="brand-mark" style="width:34px;height:34px"><i class="fa-solid fa-shield-halved"></i></span>
+          <span class="d-flex flex-column lh-sm">
+            <span style="font-size:.9rem">Surya Kusuma</span>
+            <small class="fw-semibold text-uppercase" style="font-size:.55rem;letter-spacing:.15em;color:var(--cui-primary)">Ops Dashboard</small>
+          </span>
+        </a>
+      </div>
+      <div class="sidebar-body">
+        <ul class="sidebar-links">
+          <li class="sidebar-group-title">Menu Utama</li>
+          <li><a class="sidebar-link active" href="#"><i class="fa-solid fa-gauge-high"></i>Overview</a></li>
+          <li><a class="sidebar-link" href="#"><i class="fa-solid fa-chart-line"></i>Analytics</a></li>
+          <li><a class="sidebar-link" href="#"><i class="fa-solid fa-diagram-project"></i>Projects</a></li>
+          <li><a class="sidebar-link" href="#"><i class="fa-solid fa-list-check"></i>Tasks</a></li>
+          <li><a class="sidebar-link" href="#"><i class="fa-solid fa-users"></i>Personel</a></li>
+          <li><a class="sidebar-link" href="#"><i class="fa-solid fa-user-shield"></i>Klien</a></li>
+          <li class="sidebar-group-title">Lainnya</li>
+          <li><a class="sidebar-link" href="#"><i class="fa-solid fa-file-invoice"></i>Laporan</a></li>
+          <li><a class="sidebar-link" href="#"><i class="fa-solid fa-gear"></i>Pengaturan</a></li>
+          <li><a class="sidebar-link" href="landing.html"><i class="fa-solid fa-globe"></i>Landing Page</a></li>
+          <li><a class="sidebar-link" href="docs.html"><i class="fa-solid fa-book-open"></i>Dokumentasi</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-foot">
+        <div class="d-flex align-items-center gap-2">
+          <span class="avatar avatar-sm">AD</span>
+          <div class="lh-sm">
+            <div class="small fw-bold">Admin Operasional</div>
+            <small class="text-secondary">admin@suryakusuma.id</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+
+    <!-- ============ MAIN ============ -->
+    <div class="app-main">
+      <header class="topbar">
+        <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="Tampilkan/sembunyikan sidebar">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        <div class="d-none d-md-flex align-items-center gap-2 text-secondary small">
+          <i class="fa-solid fa-house"></i> / <span class="fw-semibold text-body">Dashboard</span>
+        </div>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <button class="btn btn-soft btn-icon position-relative" type="button" aria-label="Notifikasi" onclick="cuiToast('Anda memiliki 5 notifikasi baru.', 'info')">
+            <i class="fa-solid fa-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger" style="font-size:.6rem">5</span>
+          </button>
+          <div class="dropdown">
+            <button class="btn btn-soft btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ganti tema" aria-label="Ganti tema">
+              <i class="fa-solid fa-sun theme-icon-active"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-soft-lg">
+              <li><h6 class="dropdown-header">Pilih Mode</h6></li>
+              <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light"><i class="fa-solid fa-sun"></i>Light</button></li>
+              <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark"><i class="fa-solid fa-moon"></i>Dark</button></li>
+              <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto"><i class="fa-solid fa-circle-half-stroke"></i>Auto</button></li>
+            </ul>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-soft d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="avatar avatar-sm">AD</span>
+              <span class="d-none d-lg-block fw-semibold small">Admin</span>
+              <i class="fa-solid fa-chevron-down small"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-soft-lg">
+              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user me-2"></i>Profil</a></li>
+              <li><a class="dropdown-item" href="login.html"><i class="fa-solid fa-right-from-bracket me-2"></i>Keluar</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <!-- Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Selamat Datang kembali, Admin 👋</h1>
+            <p class="text-secondary small mb-0">Ringkasan operasional hari ini — Jumat, 9 Agustus 2026</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-soft btn-pill" onclick="cuiToast('Laporan sedang dibuat...', 'info')"><i class="fa-solid fa-file-export me-2"></i>Export</button>
+            <button class="btn btn-primary btn-pill" onclick="cuiToast('Personel baru berhasil ditambahkan!', 'success')"><i class="fa-solid fa-user-plus me-2"></i>Tambah Personel</button>
+          </div>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="row g-4 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card p-4" data-aos="fade-up">
+              <i class="fa-solid fa-users stat-icon"></i>
+              <span class="text-secondary small fw-semibold">Total Personel</span>
+              <div class="stat-value">1.528</div>
+              <span class="badge-soft badge rounded-pill align-self-start"><i class="fa-solid fa-arrow-up me-1"></i>+4,2%</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card p-4" data-aos="fade-up" data-aos-delay="80">
+              <i class="fa-solid fa-building stat-icon"></i>
+              <span class="text-secondary small fw-semibold">Klien Aktif</span>
+              <div class="stat-value">320</div>
+              <span class="badge-soft badge rounded-pill align-self-start"><i class="fa-solid fa-arrow-up me-1"></i>+12 baru</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card p-4" data-aos="fade-up" data-aos-delay="160">
+              <i class="fa-solid fa-shield stat-icon"></i>
+              <span class="text-secondary small fw-semibold">Patroli Hari Ini</span>
+              <div class="stat-value">84<span class="fs-6 text-secondary">/92</span></div>
+              <span class="badge text-bg-warning rounded-pill align-self-start small">8 tertunda</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card p-4" data-aos="fade-up" data-aos-delay="240">
+              <i class="fa-solid fa-shield-heart stat-icon"></i>
+              <span class="text-secondary small fw-semibold">Insiden Teratasi</span>
+              <div class="stat-value">97<span class="fs-6 text-secondary">%</span></div>
+              <span class="badge-soft badge rounded-pill align-self-start"><i class="fa-solid fa-check me-1"></i>0 insiden aktif</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts row -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="card p-4 h-100" data-aos="fade-up">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h5 class="fw-bold mb-0">Patroli Mingguan</h5>
+                  <small class="text-secondary">Perbandingan realisasi vs target</small>
+                </div>
+                <div class="d-flex gap-2 small">
+                  <span class="d-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:var(--cui-primary)"></span>Realisasi</span>
+                  <span class="d-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:var(--cui-border-strong)"></span>Target</span>
+                </div>
+              </div>
+              <div class="d-flex align-items-end justify-content-between gap-2" style="height:230px">
+                <div class="d-flex flex-column align-items-center gap-2 flex-grow-1"><div class="d-flex align-items-end gap-1" style="height:170px"><div style="width:18px;height:70%;border-radius:6px 6px 0 0;background:var(--cui-primary);opacity:.45"></div><div style="width:18px;height:82%;border-radius:6px 6px 0 0;background:var(--cui-primary)"></div></div><small class="text-secondary">Sen</small></div>
+                <div class="d-flex flex-column align-items-center gap-2 flex-grow-1"><div class="d-flex align-items-end gap-1" style="height:170px"><div style="width:18px;height:74%;border-radius:6px 6px 0 0;background:var(--cui-primary);opacity:.45"></div><div style="width:18px;height:88%;border-radius:6px 6px 0 0;background:var(--cui-primary)"></div></div><small class="text-secondary">Sel</small></div>
+                <div class="d-flex flex-column align-items-center gap-2 flex-grow-1"><div class="d-flex align-items-end gap-1" style="height:170px"><div style="width:18px;height:79%;border-radius:6px 6px 0 0;background:var(--cui-primary);opacity:.45"></div><div style="width:18px;height:94%;border-radius:6px 6px 0 0;background:var(--cui-primary)"></div></div><small class="text-secondary">Rab</small></div>
+                <div class="d-flex flex-column align-items-center gap-2 flex-grow-1"><div class="d-flex align-items-end gap-1" style="height:170px"><div style="width:18px;height:81%;border-radius:6px 6px 0 0;background:var(--cui-primary);opacity:.45"></div><div style="width:18px;height:90%;border-radius:6px 6px 0 0;background:var(--cui-primary)"></div></div><small class="text-secondary">Kam</small></div>
+                <div class="d-flex flex-column align-items-center gap-2 flex-grow-1"><div class="d-flex align-items-end gap-1" style="height:170px"><div style="width:18px;height:76%;border-radius:6px 6px 0 0;background:var(--cui-primary);opacity:.45"></div><div style="width:18px;height:97%;border-radius:6px 6px 0 0;background:var(--cui-primary)"></div></div><small class="text-secondary">Jum</small></div>
+                <div class="d-flex flex-column align-items-center gap-2 flex-grow-1"><div class="d-flex align-items-end gap-1" style="height:170px"><div style="width:18px;height:68%;border-radius:6px 6px 0 0;background:var(--cui-border-strong)"></div><div style="width:18px;height:80%;border-radius:6px 6px 0 0;background:var(--cui-primary)"></div></div><small class="text-secondary">Sab</small></div>
+                <div class="d-flex flex-column align-items-center gap-2 flex-grow-1"><div class="d-flex align-items-end gap-1" style="height:170px"><div style="width:18px;height:55%;border-radius:6px 6px 0 0;background:var(--cui-border-strong)"></div><div style="width:18px;height:72%;border-radius:6px 6px 0 0;background:var(--cui-primary)"></div></div><small class="text-secondary">Min</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card p-4 h-100" data-aos="fade-up" data-aos-delay="100">
+              <h5 class="fw-bold mb-3">Distribusi Personel</h5>
+              <div class="d-flex justify-content-center mb-3">
+                <!-- Ring luar = Satpam 75% · ring tengah = Operator 15% · ring dalam = Supervisor 10% -->
+                <svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Distribusi personel">
+                  <circle cx="90" cy="90" r="72" fill="none" stroke="var(--cui-border)" stroke-width="18"/>
+                  <circle cx="90" cy="90" r="72" fill="none" stroke="var(--cui-primary)" stroke-width="18" stroke-linecap="round" stroke-dasharray="339 452" transform="rotate(-90 90 90)"/>
+                  <circle cx="90" cy="90" r="52" fill="none" stroke="var(--cui-border)" stroke-width="16"/>
+                  <circle cx="90" cy="90" r="52" fill="none" stroke="var(--cui-border-strong)" stroke-width="16" stroke-linecap="round" stroke-dasharray="49 327" transform="rotate(-90 90 90)"/>
+                  <circle cx="90" cy="90" r="34" fill="none" stroke="var(--cui-border)" stroke-width="12"/>
+                  <circle cx="90" cy="90" r="34" fill="none" stroke="var(--cui-text-muted)" stroke-width="12" stroke-linecap="round" stroke-dasharray="21 214" transform="rotate(-90 90 90)"/>
+                  <text x="90" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="var(--cui-text)" font-family="Plus Jakarta Sans">1.528</text>
+                  <text x="90" y="108" text-anchor="middle" font-size="11" fill="var(--cui-text-muted)">personel</text>
+                </svg>
+              </div>
+              <div class="d-grid gap-2 small">
+                <div class="d-flex justify-content-between align-items-center"><span class="d-flex align-items-center gap-2"><span style="width:10px;height:10px;border-radius:50%;background:var(--cui-primary)"></span>Satpam</span><strong>1.152 (75%)</strong></div>
+                <div class="d-flex justify-content-between align-items-center"><span class="d-flex align-items-center gap-2"><span style="width:10px;height:10px;border-radius:50%;background:var(--cui-border-strong)"></span>Operator CCTV</span><strong>226 (15%)</strong></div>
+                <div class="d-flex justify-content-between align-items-center"><span class="d-flex align-items-center gap-2"><span style="width:10px;height:10px;border-radius:50%;background:var(--cui-text-muted)"></span>Supervisor</span><strong>150 (10%)</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity + Projects -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-5">
+            <div class="card p-4 h-100" data-aos="fade-up">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Aktivitas Terbaru</h5>
+                <a href="#" class="small text-decoration-none" style="color:var(--cui-primary)">Lihat semua</a>
+              </div>
+              <ul class="activity-feed">
+                <li class="activity-item"><span class="activity-dot bg-success"></span><div class="small fw-semibold">Patroli #P-8841 selesai</div><small class="text-secondary">Kawasan Industri Mandiri · 5 menit lalu</small></li>
+                <li class="activity-item"><span class="activity-dot bg-warning"></span><div class="small fw-semibold">Insiden: alarm area parkir</div><small class="text-secondary">Bank Nusantara Cab. Sudirman · 32 menit lalu</small></li>
+                <li class="activity-item"><span class="activity-dot bg-primary"></span><div class="small fw-semibold">Personel baru bergabung</div><small class="text-secondary">2 satpam ditugaskan ke RS Kasih Sehat · 1 jam lalu</small></li>
+                <li class="activity-item"><span class="activity-dot bg-info"></span><div class="small fw-semibold">Rapat koordinasi bulanan</div><small class="text-secondary">Jadwal baru: Senin 08.00 · 2 jam lalu</small></li>
+                <li class="activity-item mb-0"><span class="activity-dot bg-success"></span><div class="small fw-semibold">Laporan mingguan terkirim</div><small class="text-secondary">Ke 12 klien korporat · 4 jam lalu</small></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="card p-4 h-100" data-aos="fade-up" data-aos-delay="100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Progress Proyek</h5>
+                <span class="badge-soft badge rounded-pill">5 proyek</span>
+              </div>
+              <div class="d-grid gap-3">
+                <div>
+                  <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Instalasi CCTV — Mall Central</span><span class="text-secondary">80%</span></div>
+                  <div class="progress" style="height:8px"><div class="progress-bar" style="width:80%"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Pengamanan Event GIIAS 2026</span><span class="text-secondary">64%</span></div>
+                  <div class="progress" style="height:8px"><div class="progress-bar" style="width:64%"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Audit Keamanan — Kawasan Industri</span><span class="text-secondary">45%</span></div>
+                  <div class="progress" style="height:8px"><div class="progress-bar bg-warning" style="width:45%"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Rekrutmen 200 Satpam Q3</span><span class="text-secondary">92%</span></div>
+                  <div class="progress" style="height:8px"><div class="progress-bar bg-success" style="width:92%"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Integrasi Access Control — Hotel Surya</span><span class="text-secondary">33%</span></div>
+                  <div class="progress" style="height:8px"><div class="progress-bar bg-info" style="width:33%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanban mini -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-4">
+            <div class="kanban-col p-3" data-aos="fade-up">
+              <h6 class="fw-bold mb-3"><i class="fa-solid fa-circle text-secondary me-2" style="font-size:.6rem"></i>To Do <span class="badge-soft badge rounded-pill ms-1">3</span></h6>
+              <div class="card kanban-card p-3 mb-2 shadow-soft-sm"><small class="fw-semibold">Draft SOP pos kawal</small><small class="text-secondary">#T-201</small></div>
+              <div class="card kanban-card p-3 mb-2 shadow-soft-sm"><small class="fw-semibold">Renewal kontrak klien 3</small><small class="text-secondary">#T-202</small></div>
+              <div class="card kanban-card p-3 shadow-soft-sm"><small class="fw-semibold">Pelatihan refresh Q3</small><small class="text-secondary">#T-203</small></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="kanban-col p-3" data-aos="fade-up" data-aos-delay="80">
+              <h6 class="fw-bold mb-3"><i class="fa-solid fa-circle text-warning me-2" style="font-size:.6rem"></i>In Progress <span class="badge-soft badge rounded-pill ms-1">2</span></h6>
+              <div class="card kanban-card p-3 mb-2 shadow-soft-sm"><small class="fw-semibold">Monitoring CCTV Mall</small><small class="text-secondary">#T-188 · 60%</small></div>
+              <div class="card kanban-card p-3 shadow-soft-sm"><small class="fw-semibold">Rekrutmen batch 12</small><small class="text-secondary">#T-195 · 40%</small></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="kanban-col p-3" data-aos="fade-up" data-aos-delay="160">
+              <h6 class="fw-bold mb-3"><i class="fa-solid fa-circle text-success me-2" style="font-size:.6rem"></i>Done <span class="badge-soft badge rounded-pill ms-1">4</span></h6>
+              <div class="card kanban-card p-3 mb-2 shadow-soft-sm"><small class="fw-semibold">Audit keamanan Q2</small><small class="text-secondary">#T-170</small></div>
+              <div class="card kanban-card p-3 mb-2 shadow-soft-sm"><small class="fw-semibold">Instalasi CCTV 40 kamera</small><small class="text-secondary">#T-175</small></div>
+              <div class="card kanban-card p-3 shadow-soft-sm"><small class="fw-semibold">Laporan tahunan 2025</small><small class="text-secondary">#T-180</small></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="card p-4" data-aos="fade-up">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Personel Terbaru</h5>
+            <button class="btn btn-sm btn-soft">Lihat Semua</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr><th>Personel</th><th>Posisi</th><th>Lokasi</th><th>Status</th><th class="text-end">Aksi</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm">AS</span><span class="fw-semibold">Agus Setiawan</span></div></td>
+                  <td>Satpam GADA</td><td>Industri Mandiri</td>
+                  <td><span class="badge text-bg-success rounded-pill">Aktif</span></td>
+                  <td class="text-end"><button class="btn btn-sm btn-icon btn-soft" title="Detail" onclick="cuiToast('Detail personel dibuka.', 'info')"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm">DW</span><span class="fw-semibold">Dewi Lestari</span></div></td>
+                  <td>Operator CCTV</td><td>Bank Nusantara</td>
+                  <td><span class="badge text-bg-success rounded-pill">Aktif</span></td>
+                  <td class="text-end"><button class="btn btn-sm btn-icon btn-soft" title="Detail" onclick="cuiToast('Detail personel dibuka.', 'info')"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm">RH</span><span class="fw-semibold">Rudi Hartono</span></div></td>
+                  <td>Supervisor</td><td>RS Kasih Sehat</td>
+                  <td><span class="badge text-bg-warning rounded-pill">Cuti</span></td>
+                  <td class="text-end"><button class="btn btn-sm btn-icon btn-soft" title="Detail" onclick="cuiToast('Detail personel dibuka.', 'info')"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm">SN</span><span class="fw-semibold">Siti Nurhaliza</span></div></td>
+                  <td>Satpam GADA</td><td>Hotel Surya</td>
+                  <td><span class="badge text-bg-success rounded-pill">Aktif</span></td>
+                  <td class="text-end"><button class="btn btn-sm btn-icon btn-soft" title="Detail" onclick="cuiToast('Detail personel dibuka.', 'info')"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer py-4 mt-auto">
+        <div class="container-fluid px-4">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <a class="navbar-brand d-flex align-items-center gap-2 mb-3" href="landing.html">
+                <span class="brand-mark"><i class="fa-solid fa-shield-halved"></i></span>
+                <span class="d-flex flex-column lh-sm">
+                  <span class="fs-6">Surya Kusuma</span>
+                  <small class="fw-semibold text-uppercase" style="font-size:.62rem;letter-spacing:.18em;color:var(--cui-primary)">Security Services</small>
+                </span>
+              </a>
+              <p class="small text-secondary mb-0">Mitra keamanan profesional sejak 2009. Melindungi aset, karyawan, dan reputasi perusahaan Anda di seluruh Indonesia.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="#" class="btn btn-icon btn-soft" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="btn btn-icon btn-soft" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="btn btn-icon btn-soft" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="btn btn-icon btn-soft" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <h6 class="footer-title">Hubungi Kami</h6>
+              <ul class="list-unstyled d-grid gap-3 mb-0">
+                <li class="d-flex gap-2 align-items-start">
+                  <i class="fa-solid fa-location-dot text-danger mt-1"></i>
+                  <span class="small text-secondary">Jl. Gatot Subroto Kav. 88, Jakarta Selatan 12930</span>
+                </li>
+                <li class="d-flex gap-2 align-items-start">
+                  <i class="fa-solid fa-phone text-danger mt-1"></i>
+                  <span class="small text-secondary">(021) 525-8899 · 0812-3456-7890</span>
+                </li>
+                <li class="d-flex gap-2 align-items-start">
+                  <i class="fa-solid fa-envelope text-danger mt-1"></i>
+                  <span class="small text-secondary">halo@suryakusumaservices.id</span>
+                </li>
+              </ul>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <h6 class="footer-title">Berlangganan Info</h6>
+              <p class="small text-secondary">Dapatkan tips keamanan &amp; update layanan terbaru.</p>
+              <form id="newsForm" class="input-group">
+                <input type="email" class="form-control" id="newsEmail" name="newsletter_email" placeholder="Email Anda" aria-label="Email" required>
+                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+              </form>
+            </div>
+          </div>
+          <hr class="border-soft my-3">
+          <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-secondary">
+            <span>© 2026 PT. Surya Kusuma Services — Dashboard Operasional</span>
+            <span>Custom UI v1.0.0 · Bootstrap 5.3.8</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Floating group -->
+  <div class="floating-group">
+    <div class="dropdown">
+      <button class="floating-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ganti tema" aria-label="Ganti tema">
+        <i class="fa-solid fa-sun theme-icon-active"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-soft-lg">
+        <li><h6 class="dropdown-header">Pilih Mode</h6></li>
+        <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light"><i class="fa-solid fa-sun"></i>Light</button></li>
+        <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark"><i class="fa-solid fa-moon"></i>Dark</button></li>
+        <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto"><i class="fa-solid fa-circle-half-stroke"></i>Auto</button></li>
+      </ul>
+    </div>
+    <button class="floating-btn back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script src="js/custom.min.js"></script>
+  <script>
+    // Newsletter → toast
+    document.getElementById("newsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      cuiToast("Berhasil berlangganan info terbaru.", "success");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

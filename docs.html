@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentasi — Custom UI Bootstrap 5.3.8</title>
+  <meta name="description" content="Dokumentasi lengkap Custom UI berbasis Bootstrap 5.3.8 dengan aksen merah.">
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/css/all.css">
+  <link rel="stylesheet" href="css/aos.css">
+  <link rel="stylesheet" href="css/custom.min.css">
+</head>
+<body>
+
+  <div class="app-layout" id="docsLayout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" aria-label="Navigasi dokumentasi">
+      <div class="sidebar-head">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="docs.html">
+          <span class="brand-mark" style="width:34px;height:34px"><i class="fa-solid fa-book-open"></i></span>
+          <span class="fw-bold" style="font-size:.95rem">Custom UI Docs</span>
+        </a>
+      </div>
+      <div class="px-3 pt-3">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input type="search" class="form-control" placeholder="Cari dokumentasi..." data-doc-search aria-label="Cari dokumentasi">
+        </div>
+      </div>
+      <div class="sidebar-body">
+        <ul class="sidebar-links">
+          <li class="sidebar-group-title">Memulai</li>
+          <li><a class="sidebar-link active" href="#getting-started" data-keywords="pengenalan mulai pendahuluan intro"><i class="fa-solid fa-rocket"></i>Getting Started</a></li>
+          <li><a class="sidebar-link" href="#installation" data-keywords="install instalasi pemasangan setup"><i class="fa-solid fa-download"></i>Installation</a></li>
+          <li class="sidebar-group-title">Fondasi</li>
+          <li><a class="sidebar-link" href="#design-tokens" data-keywords="token warna spacing radius elevation motion"><i class="fa-solid fa-palette"></i>Design Tokens</a></li>
+          <li><a class="sidebar-link" href="#theme-engine" data-keywords="dark light auto mode tema warna"><i class="fa-solid fa-circle-half-stroke"></i>Theme Engine</a></li>
+          <li><a class="sidebar-link" href="#utilities" data-keywords="utilitas helper kelas"><i class="fa-solid fa-wand-magic-sparkles"></i>Utilities</a></li>
+          <li><a class="sidebar-link" href="#layouts" data-keywords="container section divider spacer shadow border"><i class="fa-solid fa-layer-group"></i>Layouts</a></li>
+          <li class="sidebar-group-title">Referensi</li>
+          <li><a class="sidebar-link" href="#components" data-keywords="komponen button form card badge modal semua"><i class="fa-solid fa-cubes"></i>Semua Components</a></li>
+          <li><a class="sidebar-link" href="#plugins" data-keywords="plugin aos css columns fontawesome library"><i class="fa-solid fa-puzzle-piece"></i>Plugins</a></li>
+          <li><a class="sidebar-link" href="#templates" data-keywords="template landing dashboard login register 404"><i class="fa-solid fa-file-lines"></i>Templates</a></li>
+          <li><a class="sidebar-link" href="#customization" data-keywords="kustomisasi scss variabel override"><i class="fa-solid fa-sliders"></i>Customization</a></li>
+          <li><a class="sidebar-link" href="#accessibility" data-keywords="aksesibilitas a11y contrast keyboard"><i class="fa-solid fa-universal-access"></i>Accessibility</a></li>
+          <li><a class="sidebar-link" href="#api" data-keywords="api programmatic javascript js cuiToast function"><i class="fa-solid fa-code"></i>API Reference</a></li>
+          <li class="sidebar-group-title">Lainnya</li>
+          <li><a class="sidebar-link" href="#migration" data-keywords="migrasi pindah upgrade versi"><i class="fa-solid fa-arrows-rotate"></i>Migration Guide</a></li>
+          <li><a class="sidebar-link" href="#changelog" data-keywords="perubahan versi rilis log"><i class="fa-solid fa-clock-rotate-left"></i>Changelog</a></li>
+          <li><a class="sidebar-link" href="#contribution" data-keywords="kontribusi github pull request"><i class="fa-solid fa-code-branch"></i>Contribution Guide</a></li>
+          <li><a class="sidebar-link" href="#cli" data-keywords="command perintah sass terser build terminal"><i class="fa-solid fa-terminal"></i>CLI Guide</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-foot">
+        <div class="d-flex align-items-center gap-2 small">
+          <i class="fa-solid fa-shield-halved text-danger"></i>
+          <span class="text-secondary">v1.0.0 · Bootstrap 5.3.8</span>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+
+    <!-- ============ MAIN ============ -->
+    <div class="app-main">
+      <header class="topbar">
+        <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="Tampilkan/sembunyikan sidebar">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="landing.html">
+          <span class="brand-mark" style="width:34px;height:34px"><i class="fa-solid fa-shield-halved"></i></span>
+          <span class="fw-bold d-none d-sm-inline" style="font-size:.95rem">Custom UI</span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <a href="dashboard.html" class="btn btn-soft btn-sm d-none d-md-inline-flex align-items-center gap-2"><i class="fa-solid fa-gauge"></i>Dashboard</a>
+          <div class="dropdown">
+            <button class="btn btn-soft btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ganti tema" aria-label="Ganti tema">
+              <i class="fa-solid fa-sun theme-icon-active"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-soft-lg">
+              <li><h6 class="dropdown-header">Pilih Mode</h6></li>
+              <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light"><i class="fa-solid fa-sun"></i>Light</button></li>
+              <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark"><i class="fa-solid fa-moon"></i>Dark</button></li>
+              <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto"><i class="fa-solid fa-circle-half-stroke"></i>Auto</button></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="row g-5">
+          <div class="col-lg-8 col-xl-9">
+
+            <!-- GETTING STARTED -->
+            <section id="getting-started" class="mb-5">
+              <span class="eyebrow mb-3"><i class="fa-solid fa-rocket"></i> Memulai</span>
+              <h1 class="display-5 fw-bold mb-3">Custom UI <span class="text-gradient">Bootstrap 5.3.8</span></h1>
+              <p class="lead text-secondary mb-4">
+                Design system profesional berbasis Bootstrap 5.3.8 dengan aksen warna merah.
+                Dibangun dengan SCSS, kompilasi terpusat, dan color mode (Dark/Light/Auto) via JavaScript.
+              </p>
+              <div class="card card-glow p-4 mb-4">
+                <h5 class="fw-bold mb-3"><i class="fa-solid fa-list-check me-2 text-danger"></i>Fitur Utama</h5>
+                <div class="row g-3">
+                  <div class="col-sm-6"><div class="d-flex align-items-center gap-2"><i class="fa-solid fa-circle-check text-danger"></i>Design token berbasis CSS variables</div></div>
+                  <div class="col-sm-6"><div class="d-flex align-items-center gap-2"><i class="fa-solid fa-circle-check text-danger"></i>Color mode Dark / Light / Auto</div></div>
+                  <div class="col-sm-6"><div class="d-flex align-items-center gap-2"><i class="fa-solid fa-circle-check text-danger"></i>30+ komponen &amp; layout blocks</div></div>
+                  <div class="col-sm-6"><div class="d-flex align-items-center gap-2"><i class="fa-solid fa-circle-check text-danger"></i>Fully responsive &amp; accessible</div></div>
+                </div>
+              </div>
+              <div class="code-block mb-3">
+<pre><code>&lt;link rel="stylesheet" href="css/custom.min.css"&gt;
+&lt;script src="js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;script src="js/custom.min.js"&gt;&lt;/script&gt;</code></pre>
+              </div>
+            </section>
+
+            <!-- INSTALLATION -->
+            <section id="installation" class="mb-5">
+              <h2 class="fw-bold mb-3">Installation</h2>
+              <p class="text-secondary mb-3">Instalasi Bootstrap dan tooling kompilasi:</p>
+              <div class="code-block mb-3">
+<pre><code># 1. Inisialisasi project
+npm init -y
+
+# 2. Install Bootstrap 5.3.8
+npm install bootstrap@^5.3.8
+
+# 3. Tooling kompilasi (Sass &amp; Terser)
+npm install -D sass terser</code></pre>
+              </div>
+              <p class="text-secondary mb-3">Jalankan server pengembangan lokal (opsional):</p>
+              <div class="code-block mb-3">
+<pre><code>node tools/server.js   # → http://127.0.0.1:4173 (buka landing.html)</code></pre>
+              </div>
+              <p class="text-secondary mb-3">Struktur folder project:</p>
+              <div class="code-block">
+<pre><code>template1/
+├── scss/custom.scss      # Sumber style (edit di sini)
+├── css/custom.css        # Hasil kompilasi (readable)
+├── css/custom.min.css    # Hasil kompilasi (minified)
+├── css/fonts.css         # Font Inter & PJS self-hosted (@font-face)
+├── js/custom.js          # Logika kustom (readable)
+├── js/custom.min.js      # Bundle minified
+├── css/css/              # FontAwesome CSS + webfonts
+├── tools/server.js       # Server statis lokal (dev)
+├── landing.html          # Template landing
+├── docs.html             # Dokumentasi ini
+├── dashboard.html        # Template dashboard
+└── *.html                # Register, Login, Password, 404</code></pre>
+              </div>
+            </section>
+
+            <!-- DESIGN TOKENS -->
+            <section id="design-tokens" class="mb-5">
+              <h2 class="fw-bold mb-3">Design Tokens</h2>
+              <p class="text-secondary mb-4">Seluruh token didefinisikan sebagai CSS custom properties dengan prefix <code>--cui-</code>, otomatis berubah saat color mode berganti.</p>
+
+              <h5 class="fw-bold mb-2">Warna Brand (Merah)</h5>
+              <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3"><div class="rounded-3 p-3 text-white" style="background:#ef4444"><strong>500</strong><div class="small">#ef4444</div></div></div>
+                <div class="col-6 col-md-3"><div class="rounded-3 p-3 text-white" style="background:#dc2626"><strong>600 — Primary</strong><div class="small">#dc2626</div></div></div>
+                <div class="col-6 col-md-3"><div class="rounded-3 p-3 text-white" style="background:#b91c1c"><strong>700</strong><div class="small">#b91c1c</div></div></div>
+                <div class="col-6 col-md-3"><div class="rounded-3 p-3 text-white" style="background:#7f1d1d"><strong>800</strong><div class="small">#7f1d1d</div></div></div>
+              </div>
+
+              <h5 class="fw-bold mb-2">Skala Radius</h5>
+              <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3"><div class="border-soft rounded-1 p-3 text-center"><div class="rounded-1 bg-soft d-inline-grid" style="width:56px;height:56px"></div><div class="small mt-2 text-secondary">--cui-radius-sm</div></div></div>
+                <div class="col-6 col-md-3"><div class="border-soft rounded-2 p-3 text-center"><div class="rounded-2 bg-soft d-inline-grid" style="width:56px;height:56px"></div><div class="small mt-2 text-secondary">--cui-radius</div></div></div>
+                <div class="col-6 col-md-3"><div class="border-soft rounded-3 p-3 text-center"><div class="rounded-3 bg-soft d-inline-grid" style="width:56px;height:56px"></div><div class="small mt-2 text-secondary">--cui-radius-lg</div></div></div>
+                <div class="col-6 col-md-3"><div class="border-soft rounded-4 p-3 text-center"><div class="rounded-4 bg-soft d-inline-grid" style="width:56px;height:56px"></div><div class="small mt-2 text-secondary">--cui-radius-2xl</div></div></div>
+              </div>
+
+              <h5 class="fw-bold mb-2">Elevation</h5>
+              <div class="row g-3 mb-4">
+                <div class="col-md-4"><div class="shadow-soft-sm border-soft rounded-3 p-4 text-center small text-secondary">--cui-shadow-sm</div></div>
+                <div class="col-md-4"><div class="shadow-soft border-soft rounded-3 p-4 text-center small text-secondary">--cui-shadow</div></div>
+                <div class="col-md-4"><div class="shadow-soft-lg border-soft rounded-3 p-4 text-center small text-secondary">--cui-shadow-lg</div></div>
+              </div>
+
+              <h5 class="fw-bold mb-2">Motion</h5>
+              <div class="card border-soft p-4">
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <button class="btn btn-primary btn-pill">Tombol Hover</button>
+                  <span class="badge-soft badge rounded-pill">--cui-dur: 250ms</span>
+                  <span class="badge-soft badge rounded-pill">--cui-ease: cubic-bezier(.4,0,.2,1)</span>
+                </div>
+              </div>
+              <div class="code-block mt-3">
+<pre><code>:root {
+  --cui-primary: #dc2626;
+  --cui-radius: .625rem;
+  --cui-shadow-lg: 0 .75rem 2.5rem rgba(69,10,10,.14);
+  --cui-dur: 250ms;
+  --cui-ease: cubic-bezier(.4,0,.2,1);
+}</code></pre>
+              </div>
+            </section>
+
+            <!-- THEME ENGINE -->
+            <section id="theme-engine" class="mb-5">
+              <h2 class="fw-bold mb-3">Theme Engine</h2>
+              <p class="text-secondary mb-3">
+                Color mode dikelola oleh <code>js/custom.js</code> (diadaptasi dari ColorModes.txt).
+                Mode tersimpan di <code>localStorage</code> dengan kunci <code>theme</code>: <code>light</code>, <code>dark</code>, atau <code>auto</code> (mengikuti sistem).
+              </p>
+              <div class="card border-soft p-4 mb-3">
+                <h6 class="fw-bold mb-3">Coba sekarang 👇</h6>
+                <div class="d-flex gap-2 flex-wrap">
+                  <button type="button" class="btn btn-sm btn-soft" data-bs-theme-value="light"><i class="fa-solid fa-sun me-1"></i>Light</button>
+                  <button type="button" class="btn btn-sm btn-soft" data-bs-theme-value="dark"><i class="fa-solid fa-moon me-1"></i>Dark</button>
+                  <button type="button" class="btn btn-sm btn-soft" data-bs-theme-value="auto"><i class="fa-solid fa-circle-half-stroke me-1"></i>Auto</button>
+                </div>
+              </div>
+              <div class="code-block">
+<pre><code>&lt;!-- Tombol pemilih tema — cukup tambahkan atribut ini --&gt;
+&lt;button data-bs-theme-value="dark"&gt;Dark&lt;/button&gt;
+
+// Simpan preferensi (otomatis oleh custom.js)
+localStorage.setItem("theme", "dark");</code></pre>
+              </div>
+            </section>
+
+            <!-- UTILITIES -->
+            <section id="utilities" class="mb-5">
+              <h2 class="fw-bold mb-3">Utilities</h2>
+              <p class="text-secondary mb-4">Kelas utilitas tambahan di atas utility Bootstrap.</p>
+              <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                  <thead><tr><th>Kelas</th><th>Fungsi</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>shadow-soft</code> / <code>shadow-soft-sm</code> / <code>shadow-soft-lg</code></td><td>Bayangan dengan token elevasi kustom</td></tr>
+                    <tr><td><code>shadow-inset</code></td><td>Bayangan dalam (inset)</td></tr>
+                    <tr><td><code>border-soft</code> / <code>border-soft-strong</code></td><td>Batas dengan warna token</td></tr>
+                    <tr><td><code>bg-soft</code></td><td>Latar lembut warna primer</td></tr>
+                    <tr><td><code>text-gradient</code></td><td>Teks gradien merah</td></tr>
+                    <tr><td><code>rounded-2xl</code></td><td>Radius besar (1.75rem)</td></tr>
+                    <tr><td><code>badge-soft</code></td><td>Badge lembut warna primer</td></tr>
+                    <tr><td><code>btn-soft</code> / <code>btn-pill</code> / <code>btn-icon</code></td><td>Varian tombol</td></tr>
+                    <tr><td><code>card-glow</code> / <code>card-hover</code></td><td>Kartu dengan border gradien / efek hover</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- LAYOUTS -->
+            <section id="layouts" class="mb-5">
+              <h2 class="fw-bold mb-3">Layouts</h2>
+              <p class="text-secondary mb-4">Blok layout: container, section, divider, spacer, shadow, shadow-inset, dan border.</p>
+
+              <h6 class="fw-bold">Section &amp; Divider</h6>
+              <div class="card border-soft p-4 mb-3">
+                <div class="section-sm" style="padding-block:1.5rem">
+                  <div class="divider"><span class="divider-dot"></span><small>Divider dengan titik aksen</small><span class="divider-dot"></span></div>
+                </div>
+              </div>
+              <div class="code-block mb-4">
+<pre><code>&lt;section class="section"&gt;        &lt;!-- padding vertikal responsif --&gt;
+  &lt;div class="divider"&gt;          &lt;!-- garis + titik aksen --&gt;
+    &lt;span class="divider-dot"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;div class="spacer-4"&gt;&lt;/div&gt;     &lt;!-- jarak 1.5rem --&gt;</code></pre>
+              </div>
+
+              <h6 class="fw-bold">Shadow &amp; Border</h6>
+              <div class="row g-3 mb-4">
+                <div class="col-md-4"><div class="shadow-soft rounded-3 p-4 text-center small">shadow-soft</div></div>
+                <div class="col-md-4"><div class="shadow-inset border-soft rounded-3 p-4 text-center small">shadow-inset</div></div>
+                <div class="col-md-4"><div class="border-soft-strong rounded-3 p-4 text-center small">border-soft-strong</div></div>
+              </div>
+              <div class="code-block">
+<pre><code>&lt;div class="shadow-soft"&gt;...&lt;/div&gt;
+&lt;div class="shadow-inset"&gt;...&lt;/div&gt;
+&lt;div class="border-soft-strong"&gt;...&lt;/div&gt;</code></pre>
+              </div>
+            </section>
+
+            <!-- COMPONENTS -->
+            <section id="components" class="mb-5">
+              <h2 class="fw-bold mb-3">Semua Components</h2>
+              <p class="text-secondary mb-4">Preview langsung komponen inti. Semua komponen Bootstrap 5.3.8 didukung penuh.</p>
+
+              <h6 class="fw-bold mb-3">Buttons</h6>
+              <div class="card border-soft p-4 mb-3">
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <button class="btn btn-primary">Primary</button>
+                  <button class="btn btn-soft">Soft</button>
+                  <button class="btn btn-outline-primary">Outline</button>
+                  <button class="btn btn-primary btn-pill btn-icon" title="Icon button"><i class="fa-solid fa-shield-halved"></i></button>
+                  <button class="btn btn-primary btn-pill"><i class="fa-solid fa-plus me-1"></i>Pill</button>
+                  <div class="btn-group">
+                    <button class="btn btn-soft"><i class="fa-solid fa-thumbs-up"></i></button>
+                    <button class="btn btn-soft"><i class="fa-solid fa-thumbs-down"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <h6 class="fw-bold mb-3">Badge, Avatar &amp; Alert</h6>
+              <div class="card border-soft p-4 mb-3">
+                <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+                  <span class="badge-soft badge rounded-pill">Default</span>
+                  <span class="badge text-bg-primary rounded-pill">Primary</span>
+                  <span class="badge text-bg-dark rounded-pill">Dark</span>
+                  <span class="avatar avatar-sm">AN</span>
+                  <span class="avatar">RS</span>
+                  <span class="avatar avatar-lg">BU</span>
+                  <div class="avatar-stack">
+                    <span class="avatar avatar-sm">A</span><span class="avatar avatar-sm">B</span><span class="avatar avatar-sm">C</span>
+                  </div>
+                </div>
+                <div class="alert alert-soft mb-0 d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-circle-check"></i> Alert lembut — gunakan untuk notifikasi sukses ringan.
+                </div>
+              </div>
+
+              <h6 class="fw-bold mb-3">Card</h6>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="card card-hover p-4 h-100">
+                    <span class="card-icon mb-3"><i class="fa-solid fa-shield"></i></span>
+                    <h6 class="fw-bold">Card Hover</h6>
+                    <p class="small text-secondary mb-0">Arahkan kursor untuk melihat efek angkat + bayangan.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card card-glow p-4 h-100">
+                    <span class="card-icon mb-3"><i class="fa-solid fa-gem"></i></span>
+                    <h6 class="fw-bold">Card Glow</h6>
+                    <p class="small text-secondary mb-0">Border gradien merah untuk penekanan penting.</p>
+                  </div>
+                </div>
+              </div>
+
+              <h6 class="fw-bold mb-3">Forms</h6>
+              <div class="card border-soft p-4 mb-3">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label">Input</label>
+                    <input type="text" class="form-control" placeholder="Teks biasa">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Floating Label</label>
+                    <div class="form-floating">
+                      <input type="text" class="form-control" id="floatingInp" placeholder="Nama">
+                      <label for="floatingInp">Nama</label>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Select</label>
+                    <select class="form-select"><option>Pilih layanan...</option><option>Satpam</option><option>Patroli</option></select>
+                  </div>
+                  <div class="col-12 d-flex flex-wrap gap-4 align-items-center">
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="ck1" checked><label class="form-check-label" for="ck1">Checkbox</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="r1" id="r1a" checked><label class="form-check-label" for="r1a">Radio A</label></div>
+                    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="sw1" checked><label class="form-check-label" for="sw1">Switch</label></div>
+                  </div>
+                </div>
+              </div>
+
+              <h6 class="fw-bold mb-3">Modal, Toast &amp; Skeleton</h6>
+              <div class="card border-soft p-4 mb-3">
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <button class="btn btn-soft" data-bs-toggle="modal" data-bs-target="#demoModal"><i class="fa-solid fa-window-restore me-1"></i>Modal</button>
+                  <button class="btn btn-soft" onclick="cuiToast('Ini contoh notifikasi toast!', 'success')"><i class="fa-solid fa-bell me-1"></i>Toast</button>
+                  <button class="btn btn-soft" onclick="cuiToast('Perhatian, isian belum lengkap.', 'danger')"><i class="fa-solid fa-triangle-exclamation me-1"></i>Toast Danger</button>
+                  <div class="d-flex gap-2 align-items-center">
+                    <span class="skeleton" style="width:110px;height:14px"></span>
+                    <span class="skeleton" style="width:70px;height:14px"></span>
+                    <span class="skeleton" style="width:40px;height:40px;border-radius:50%"></span>
+                  </div>
+                </div>
+              </div>
+
+              <h6 class="fw-bold mb-3">Timeline &amp; Stepper</h6>
+              <div class="row g-4 mb-3">
+                <div class="col-md-6">
+                  <ul class="timeline">
+                    <li class="timeline-item"><span class="timeline-dot"></span><strong>Pendaftaran</strong><div class="small text-secondary">Formulir &amp; verifikasi berkas</div></li>
+                    <li class="timeline-item"><span class="timeline-dot"></span><strong>Diklat GADA</strong><div class="small text-secondary">Pelatihan &amp; uji kompetensi</div></li>
+                    <li class="timeline-item"><span class="timeline-dot"></span><strong>Penugasan</strong><div class="small text-secondary">Penempatan di lokasi klien</div></li>
+                  </ul>
+                </div>
+                <div class="col-md-6">
+                  <div class="stepper">
+                    <div class="step done"><span class="step-dot"><i class="fa-solid fa-check"></i></span>Kirim</div>
+                    <span class="step-line"></span>
+                    <div class="step active"><span class="step-dot">2</span>Proses</div>
+                    <span class="step-line"></span>
+                    <div class="step"><span class="step-dot">3</span>Selesai</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-block">
+<pre><code>&lt;button class="btn btn-primary btn-pill"&gt;Primary&lt;/button&gt;
+&lt;span class="badge-soft badge rounded-pill"&gt;Badge&lt;/span&gt;
+&lt;span class="avatar"&gt;RS&lt;/span&gt;
+&lt;div class="alert alert-soft"&gt;Alert lembut&lt;/div&gt;
+&lt;div class="card card-hover"&gt;Kartu dengan efek hover&lt;/div&gt;
+&lt;ul class="timeline"&gt;...&lt;/ul&gt;
+&lt;div class="stepper"&gt;...&lt;/div&gt;
+&lt;div class="skeleton" style="width:110px;height:14px"&gt;&lt;/div&gt;</code></pre>
+              </div>
+            </section>
+
+            <!-- PLUGINS -->
+            <section id="plugins" class="mb-5">
+              <h2 class="fw-bold mb-3">Plugins</h2>
+              <div class="table-responsive mb-4">
+                <table class="table table-striped align-middle">
+                  <thead><tr><th>Plugin</th><th>Lokasi</th><th>Kegunaan</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Bootstrap 5.3.8</strong></td><td><code>js/bootstrap.bundle.min.js</code></td><td>Komponen interaktif inti</td></tr>
+                    <tr><td><strong>FontAwesome 6</strong></td><td><code>css/css/all.css</code> (CSS + webfonts)</td><td>Ikon — gunakan kelas <code>fa-solid</code></td></tr>
+                    <tr><td><strong>Inter &amp; Plus Jakarta Sans</strong></td><td><code>css/fonts.css</code> · <code>css/fonts/</code></td><td>Font self-hosted — offline-friendly</td></tr>
+                    <tr><td><strong>AOS</strong></td><td><code>css/aos.css</code> · <code>js/aos.js</code></td><td>Animasi scroll reveal</td></tr>
+                    <tr><td><strong>Gallery grid</strong></td><td>CSS columns (di <code>scss/custom.scss</code>)</td><td>Grid masonry CSS murni — tanpa library JS</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="code-block">
+<pre><code>&lt;!-- Ikon FontAwesome --&gt;
+&lt;i class="fa-solid fa-shield-halved"&gt;&lt;/i&gt;
+
+&lt;!-- AOS reveal --&gt;
+&lt;div data-aos="fade-up"&gt;Konten muncul saat scroll&lt;/div&gt;</code></pre>
+              </div>
+            </section>
+
+            <!-- TEMPLATES -->
+            <section id="templates" class="mb-5">
+              <h2 class="fw-bold mb-3">Templates</h2>
+              <div class="row g-3">
+                <div class="col-md-6"><a href="landing.html" class="text-decoration-none"><div class="card card-hover p-4 h-100"><span class="card-icon mb-3"><i class="fa-solid fa-globe"></i></span><h6 class="fw-bold">landing.html</h6><p class="small text-secondary mb-0">Landing page perusahaan layanan keamanan dengan 10 section.</p></div></a></div>
+                <div class="col-md-6"><a href="dashboard.html" class="text-decoration-none"><div class="card card-hover p-4 h-100"><span class="card-icon mb-3"><i class="fa-solid fa-gauge-high"></i></span><h6 class="fw-bold">dashboard.html</h6><p class="small text-secondary mb-0">Dashboard admin: stat card, chart, aktivitas, widget.</p></div></a></div>
+                <div class="col-md-4"><a href="login.html" class="text-decoration-none"><div class="card card-hover p-4 h-100"><span class="card-icon mb-3"><i class="fa-solid fa-right-to-bracket"></i></span><h6 class="fw-bold">login.html</h6><p class="small text-secondary mb-0">Halaman masuk.</p></div></a></div>
+                <div class="col-md-4"><a href="register.html" class="text-decoration-none"><div class="card card-hover p-4 h-100"><span class="card-icon mb-3"><i class="fa-solid fa-user-plus"></i></span><h6 class="fw-bold">register.html</h6><p class="small text-secondary mb-0">Pendaftaran akun.</p></div></a></div>
+                <div class="col-md-4"><a href="404.html" class="text-decoration-none"><div class="card card-hover p-4 h-100"><span class="card-icon mb-3"><i class="fa-solid fa-triangle-exclamation"></i></span><h6 class="fw-bold">404.html</h6><p class="small text-secondary mb-0">Halaman tidak ditemukan.</p></div></a></div>
+              </div>
+            </section>
+
+            <!-- CUSTOMIZATION -->
+            <section id="customization" class="mb-5">
+              <h2 class="fw-bold mb-3">Customization</h2>
+              <p class="text-secondary mb-3">Ubah variabel SCSS di <code>scss/custom.scss</code> sebelum kompilasi. Contoh mengubah warna primer:</p>
+              <div class="code-block">
+<pre><code>// scss/custom.scss
+$primary: #dc2626;      // ganti dengan warna brand Anda
+$font-family-display: "Plus Jakarta Sans", sans-serif;
+
+// lalu kompilasi ulang:
+// sass scss/custom.scss css/custom.css</code></pre>
+              </div>
+            </section>
+
+            <!-- ACCESSIBILITY -->
+            <section id="accessibility" class="mb-5">
+              <h2 class="fw-bold mb-3">Accessibility</h2>
+              <ul class="list-unstyled d-grid gap-3">
+                <li class="feature-item"><span class="feature-ico"><i class="fa-solid fa-keyboard"></i></span><div><strong>Navigasi Keyboard</strong><div class="small text-secondary">Semua komponen interaktif dapat diakses via Tab/Enter/Space.</div></div></li>
+                <li class="feature-item"><span class="feature-ico"><i class="fa-solid fa-eye"></i></span><div><strong>Kontras Warna</strong><div class="small text-secondary">Teks vs latar memenuhi WCAG AA pada mode terang dan gelap.</div></div></li>
+                <li class="feature-item"><span class="feature-ico"><i class="fa-solid fa-ear-listen"></i></span><div><strong>ARIA &amp; Screen Reader</strong><div class="small text-secondary">Label, role, dan aria-label tersedia di komponen penting.</div></div></li>
+                <li class="feature-item"><span class="feature-ico"><i class="fa-solid fa-mobile-screen-button"></i></span><div><strong>Responsif</strong><div class="small text-secondary">Tampilan optimal dari 320px hingga layar ultrawide.</div></div></li>
+              </ul>
+            </section>
+
+            <!-- API REFERENCE -->
+            <section id="api" class="mb-5">
+              <h2 class="fw-bold mb-3">API Reference</h2>
+              <h6 class="fw-bold mb-2">cuiToast(message, type)</h6>
+              <p class="text-secondary mb-3">Menampilkan toast notifikasi. Type: <code>success</code> | <code>danger</code> | <code>warning</code> | <code>info</code>.</p>
+              <div class="code-block mb-4">
+<pre><code>cuiToast("Data berhasil disimpan!", "success");
+cuiToast("Terjadi kesalahan koneksi.", "danger");</code></pre>
+              </div>
+              <h6 class="fw-bold mb-2">Gallery Lightbox</h6>
+              <p class="text-secondary mb-3">Tambahkan atribut <code>data-gallery</code> (judul) &amp; <code>data-caption</code> (keterangan) pada elemen berisi gambar — modal dibuat otomatis oleh <code>custom.js</code>.</p>
+              <div class="code-block mb-4">
+<pre><code>&lt;a href="#" data-gallery="Patroli Kawasan" data-caption="Patroli kawasan industri"&gt;
+  &lt;img src="foto.jpg" alt="Patroli Kawasan"&gt;
+&lt;/a&gt;</code></pre>
+              </div>
+              <h6 class="fw-bold mb-2">Data Attributes</h6>
+              <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                  <thead><tr><th>Atribut</th><th>Fungsi</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>data-bs-theme-value</code></td><td>Tombol pemilih tema (light/dark/auto)</td></tr>
+                    <tr><td><code>data-sidebar-toggle</code></td><td>Tombol tampil/sembunyikan sidebar</td></tr>
+                    <tr><td><code>data-doc-search</code></td><td>Input pencarian sidebar dokumentasi</td></tr>
+                    <tr><td><code>data-password-toggle</code></td><td>Tombol lihat/sembunyikan password</td></tr>
+                    <tr><td><code>data-dropzone</code></td><td>Area upload drag &amp; drop</td></tr>
+                    <tr><td><code>data-counter</code></td><td>Animasi angka saat terlihat (nilai target)</td></tr>
+                    <tr><td><code>data-gallery</code></td><td>Buka lightbox gallery (modal dibuat otomatis)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- MIGRATION -->
+            <section id="migration" class="mb-5">
+              <h2 class="fw-bold mb-3">Migration Guide</h2>
+              <p class="text-secondary mb-3">Migrasi dari Bootstrap default ke Custom UI:</p>
+              <ol class="text-secondary d-grid gap-2">
+                <li>Ganti <code>bootstrap.min.css</code> dengan <code>css/custom.min.css</code>.</li>
+                <li>Tambahkan <code>js/custom.min.js</code> setelah <code>bootstrap.bundle.min.js</code>.</li>
+                <li>Ganti kelas tema Bootstrap (<code>data-bs-theme</code>) — mode kini otomatis tersimpan.</li>
+                <li>Opsional: ganti kelas shadow/border dengan versi token (<code>shadow-soft</code>, <code>border-soft</code>).</li>
+              </ol>
+            </section>
+
+            <!-- CHANGELOG -->
+            <section id="changelog" class="mb-5">
+              <h2 class="fw-bold mb-3">Changelog</h2>
+              <div class="timeline">
+                <div class="timeline-item"><span class="timeline-dot"></span><strong>v1.0.0</strong> <span class="badge-soft badge rounded-pill ms-1">Rilis Awal</span><div class="small text-secondary mt-1">Design token lengkap, color mode, 30+ komponen, template landing/docs/dashboard/auth, dokumentasi penuh.</div></div>
+              </div>
+            </section>
+
+            <!-- CONTRIBUTION -->
+            <section id="contribution" class="mb-5">
+              <h2 class="fw-bold mb-3">Contribution Guide</h2>
+              <ol class="text-secondary d-grid gap-2">
+                <li>Fork repository dan buat branch fitur (<code>feature/nama-fitur</code>).</li>
+                <li>Tulis perubahan pada <code>scss/custom.scss</code> dan/atau <code>js/custom.js</code>.</li>
+                <li>Kompilasi ulang: <code>sass scss/custom.scss css/custom.css</code> + terser.</li>
+                <li>Pastikan mode terang &amp; gelap tetap konsisten.</li>
+                <li>Kirim pull request dengan deskripsi jelas.</li>
+              </ol>
+            </section>
+
+            <!-- CLI GUIDE -->
+            <section id="cli" class="mb-5">
+              <h2 class="fw-bold mb-3">CLI Guide</h2>
+              <p class="text-secondary mb-3">Perintah build lengkap:</p>
+              <div class="code-block">
+<pre><code># Jalankan server statis lokal (dev)
+node tools/server.js                # → http://127.0.0.1:4173
+node tools/server.js --port=8080    # ganti port
+
+# Kompilasi SCSS → CSS (readable)
+sass scss/custom.scss css/custom.css
+
+# Kompilasi SCSS → CSS (minified)
+sass --style=compressed scss/custom.scss css/custom.min.css
+
+# Minify JS bundle
+terser js/custom.js -c -m -o js/custom.min.js
+
+# Semua perintah dijalankan dari root project</code></pre>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- TOC -->
+          <div class="col-lg-4 col-xl-3 d-none d-lg-block">
+            <div class="docs-toc">
+              <h6 class="fw-bold mb-2">Di Halaman Ini</h6>
+              <a href="#getting-started">Getting Started</a>
+              <a href="#installation">Installation</a>
+              <a href="#design-tokens">Design Tokens</a>
+              <a href="#theme-engine">Theme Engine</a>
+              <a href="#utilities">Utilities</a>
+              <a href="#layouts">Layouts</a>
+              <a href="#components">Semua Components</a>
+              <a href="#plugins">Plugins</a>
+              <a href="#templates">Templates</a>
+              <a href="#customization">Customization</a>
+              <a href="#accessibility">Accessibility</a>
+              <a href="#api">API Reference</a>
+              <a href="#migration">Migration Guide</a>
+              <a href="#changelog">Changelog</a>
+              <a href="#contribution">Contribution Guide</a>
+              <a href="#cli">CLI Guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer py-4 mt-auto">
+        <div class="container-fluid px-4">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <a class="navbar-brand d-flex align-items-center gap-2 mb-3" href="landing.html">
+                <span class="brand-mark"><i class="fa-solid fa-shield-halved"></i></span>
+                <span class="d-flex flex-column lh-sm">
+                  <span class="fs-6">Surya Kusuma</span>
+                  <small class="fw-semibold text-uppercase" style="font-size:.62rem;letter-spacing:.18em;color:var(--cui-primary)">Security Services</small>
+                </span>
+              </a>
+              <p class="small text-secondary mb-0">Mitra keamanan profesional sejak 2009. Melindungi aset, karyawan, dan reputasi perusahaan Anda di seluruh Indonesia.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="#" class="btn btn-icon btn-soft" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="btn btn-icon btn-soft" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="btn btn-icon btn-soft" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="btn btn-icon btn-soft" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <h6 class="footer-title">Hubungi Kami</h6>
+              <ul class="list-unstyled d-grid gap-3 mb-0">
+                <li class="d-flex gap-2 align-items-start">
+                  <i class="fa-solid fa-location-dot text-danger mt-1"></i>
+                  <span class="small text-secondary">Jl. Gatot Subroto Kav. 88, Jakarta Selatan 12930</span>
+                </li>
+                <li class="d-flex gap-2 align-items-start">
+                  <i class="fa-solid fa-phone text-danger mt-1"></i>
+                  <span class="small text-secondary">(021) 525-8899 · 0812-3456-7890</span>
+                </li>
+                <li class="d-flex gap-2 align-items-start">
+                  <i class="fa-solid fa-envelope text-danger mt-1"></i>
+                  <span class="small text-secondary">halo@suryakusumaservices.id</span>
+                </li>
+              </ul>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <h6 class="footer-title">Berlangganan Info</h6>
+              <p class="small text-secondary">Dapatkan tips keamanan &amp; update layanan terbaru.</p>
+              <form id="newsForm" class="input-group">
+                <input type="email" class="form-control" id="newsEmail" name="newsletter_email" placeholder="Email Anda" aria-label="Email" required>
+                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+              </form>
+            </div>
+          </div>
+          <hr class="border-soft my-3">
+          <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-secondary">
+            <span>© 2026 Custom UI — Dibangun dengan Bootstrap 5.3.8.</span>
+            <span>Custom UI v1.0.0 · SCSS · Terser · FontAwesome 6 · AOS · CSS columns</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Floating group -->
+  <div class="floating-group">
+    <div class="dropdown">
+      <button class="floating-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ganti tema" aria-label="Ganti tema">
+        <i class="fa-solid fa-sun theme-icon-active"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-soft-lg">
+        <li><h6 class="dropdown-header">Pilih Mode</h6></li>
+        <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light"><i class="fa-solid fa-sun"></i>Light</button></li>
+        <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark"><i class="fa-solid fa-moon"></i>Dark</button></li>
+        <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto"><i class="fa-solid fa-circle-half-stroke"></i>Auto</button></li>
+      </ul>
+    </div>
+    <button class="floating-btn back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <!-- Demo Modal -->
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fa-solid fa-window-restore me-2 text-danger"></i>Modal Demo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          Ini adalah contoh modal dengan tema Custom UI. Klik di luar untuk menutup.
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-soft" data-bs-dismiss="modal">Tutup</button>
+          <button class="btn btn-primary" onclick="cuiToast('Aksi berhasil dijalankan!', 'success')">Setuju</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script src="js/custom.min.js"></script>
+  <script>
+    // Newsletter → toast
+    document.getElementById("newsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      cuiToast("Berhasil berlangganan info terbaru.", "success");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
